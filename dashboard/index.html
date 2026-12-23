@@ -206,7 +206,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, ad
 const firebaseConfig = {"apiKey": "AIzaSyBMNB2Ps5SXH5mkjg4Q6-KFf_7j44q49n0", "authDomain": "gen-lang-client-0655404979.firebaseapp.com", "projectId": "gen-lang-client-0655404979", "storageBucket": "gen-lang-client-0655404979.firebasestorage.app", "messagingSenderId": "590902358326", "appId": "1:590902358326:android:20ae5599b265cfa1938397"};
 const OWNER = "ashrf200005@gmail.com";
 const ROLE_AR = {owner:"المالك",admin:"مدير",editor:"محرر",viewer:"مشاهد",investor:"مستثمر"};
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app, 'ai-studio-android-jeebak-0c6f4ecb-588e-4e32-af94-21411b19beb6');
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3400); };
