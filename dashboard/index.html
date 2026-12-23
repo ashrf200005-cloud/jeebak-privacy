@@ -63,6 +63,7 @@ canvas{width:100%;height:250px}.actions{display:flex;gap:6px;flex-wrap:wrap}.rea
   <button data-page="users">👥 المستخدمون</button>
   <button data-page="stats">📊 الإحصائيات</button>
   <button data-page="control">⚙ التحكم</button>
+  <button data-page="notifications">🔔 الإشعارات</button>
   <button data-page="roles">🔐 الصلاحيات</button>
   <button data-page="log">🧾 سجل النشاط</button>
 </nav>
@@ -156,6 +157,24 @@ canvas{width:100%;height:250px}.actions{display:flex;gap:6px;flex-wrap:wrap}.rea
   </div>
 </section>
 
+<section class="page" id="page-notifications">
+  <div class="card">
+    <h2>الإشعارات</h2><p class="desc">اكتب إشعارًا وحدد جمهوره وموعد إرساله. يُحفظ في قائمة الانتظار، ووسيط الإرسال يعالجها ويرسلها عبر Firebase Cloud Messaging إلى أجهزة المستخدمين.</p>
+    <div class="edit-notify">
+      <label>عنوان الإشعار</label><input id="notifTitle" placeholder="مثال: ميزة جديدة في آشي">
+      <label>نص الإشعار</label><textarea id="notifBody" placeholder="اكتب نص الإشعار كما سيصل للطالب…"></textarea>
+      <div class="row">
+        <div><label>الجمهور</label><select id="notifTarget"><option value="all">كل المستخدمين</option><option value="guests">الضيوف فقط</option><option value="registered">المسجلون فقط</option><option value="user">مستخدم محدد</option></select></div>
+        <div id="notifUserWrap" class="hidden"><label>معرّف المستخدم</label><input id="notifUserId" placeholder="guest-xxxx أو معرّف الحساب"></div>
+        <div><label>موعد الإرسال (اتركه فارغًا للإرسال الفوري)</label><input id="notifSchedule" type="datetime-local"></div>
+      </div>
+      <div style="margin-top:20px"><button id="sendNotif">جدولة الإشعار</button> <span id="notifMsg" class="sub"></span></div>
+    </div>
+    <h3>سجل الإشعارات</h3>
+    <div id="notifWrap"><div class="empty">لا إشعارات بعد. أول إشعار تجدوله سيظهر هنا بحالته: في الانتظار، أُرسل، أو فشل.</div></div>
+  </div>
+</section>
+
 <section class="page" id="page-roles">
   <div class="card">
     <h2>الصلاحيات</h2>
@@ -219,12 +238,13 @@ onAuthStateChanged(auth, async user => {
   $("roleBadge").classList.remove("hidden");
   if (["owner","admin"].includes(myRole)) $("investorToggle").classList.remove("hidden");
   applyGates();
-  loadConfig(); loadUsers(); loadStats(); loadRoles(); loadLog(); loadCrashes();
+  loadConfig(); loadUsers(); loadNotifications(); loadStats(); loadRoles(); loadLog(); loadCrashes();
 });
 
 function applyGates(){
   document.querySelectorAll(".edit-config").forEach(e=>e.classList.toggle("hidden", !canConfig() || investorShare));
   document.querySelectorAll(".edit-users").forEach(e=>e.classList.toggle("hidden", !canUsers() || investorShare));
+  document.querySelectorAll(".edit-notify").forEach(e=>e.classList.toggle("hidden", !canConfig() || investorShare));
   document.querySelectorAll(".edit-roles").forEach(e=>e.classList.toggle("hidden", !canRoles() || investorShare));
   $("readonlyNote").classList.toggle("hidden", !readOnly());
   document.querySelectorAll("#page-control input,#page-control textarea,#page-control select").forEach(e=>e.disabled = !canConfig() || investorShare);
@@ -415,6 +435,46 @@ window.changeRole = async (email, role) => { try { await updateDoc(doc(db,"admin
   await log("تغيير صلاحية", email + " ← " + ROLE_AR[role]); toast("حُدّث الدور"); loadRoles(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
 window.removeRole = async email => { if (!confirm("حذف صلاحية " + email + "؟")) return;
   try { await deleteDoc(doc(db,"admins",email)); await log("حذف صلاحية", email); toast("حُذفت"); loadRoles(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
+
+
+/* ---------- Notifications ---------- */
+const NOTIF_TARGET_AR = {all:"كل المستخدمين",guests:"الضيوف",registered:"المسجلون",user:"مستخدم محدد"};
+const NOTIF_STATUS_AR = {queued:"في الانتظار",sending:"جارٍ الإرسال",sent:"أُرسل",failed:"فشل",cancelled:"أُلغي"};
+$("notifTarget").addEventListener("change", () => $("notifUserWrap").classList.toggle("hidden", $("notifTarget").value !== "user"));
+$("sendNotif").onclick = async () => {
+  if (!canConfig() || investorShare) return;
+  const title = $("notifTitle").value.trim(), body = $("notifBody").value.trim(), target = $("notifTarget").value;
+  const userId = $("notifUserId").value.trim();
+  if (!title || !body) { toast("اكتب عنوان الإشعار ونصه"); return; }
+  if (target === "user" && !userId) { toast("أدخل معرّف المستخدم"); return; }
+  const sched = $("notifSchedule").value ? new Date($("notifSchedule").value) : new Date();
+  if (isNaN(sched)) { toast("موعد الإرسال غير صالح"); return; }
+  $("sendNotif").disabled = true;
+  try {
+    await addDoc(collection(db,"notifications"), {
+      title, body,
+      target: target === "user" ? userId : target,
+      targetType: target,
+      scheduledAt: sched, status: "queued",
+      createdBy: auth.currentUser.email, createdAt: serverTimestamp()
+    });
+    await log("جدولة إشعار", title + " ← " + (target==="user" ? userId : NOTIF_TARGET_AR[target]));
+    toast("جُدول الإشعار، وسيعالجه وسيط الإرسال في موعده");
+    $("notifMsg").textContent = "موعد الإرسال: " + sched.toLocaleString("ar");
+    $("notifTitle").value = ""; $("notifBody").value = ""; $("notifUserId").value = ""; $("notifSchedule").value = "";
+    loadNotifications(); loadLog();
+  } catch(e){ toast("فشل الجدولة: " + e.message); }
+  $("sendNotif").disabled = false;
+};
+async function loadNotifications(){
+  try {
+    const snap = await getDocs(query(collection(db,"notifications"), orderBy("createdAt","desc"), limit(30)));
+    if (snap.empty) return;
+    $("notifWrap").innerHTML = `<div class="tablewrap"><table style="min-width:700px"><tr><th>العنوان</th><th>النص</th><th>الجمهور</th><th>موعد الإرسال</th><th>الحالة</th><th>أنشأه</th></tr>` +
+      snap.docs.map(d=>{ const x=d.data(); const st=x.status||"queued";
+        return `<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.body)}</td><td>${esc(NOTIF_TARGET_AR[x.targetType] || x.target || "الكل")}${x.targetType==="user" ? " ("+esc(x.target)+")" : ""}</td><td>${fmtDate(x.scheduledAt)}</td><td><span class="badge ${st==="sent"?"":st==="failed"?"red":"gold"}">${NOTIF_STATUS_AR[st]||esc(st)}</span></td><td>${investorShare?"•••":esc(x.createdBy||"")}</td></tr>`; }).join("") + "</table></div>";
+  } catch(e){}
+}
 
 /* ---------- Log ---------- */
 async function loadLog(){
