@@ -3,170 +3,426 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جيب الطالب — لوحة التحكم</title>
+<title>جيب الطالب — لوحة التحكم الاحترافية</title>
 <style>
-:root{--bg:#061e1f;--panel:#0b2e2e;--panel2:#0f3a3a;--line:#1d5555;--text:#eaf6f5;--muted:#9fc6c2;--gold:#e8c35a;--teal:#2dd4bf;--red:#f87171;--green:#34d399}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#14524f,transparent),var(--bg);color:var(--text)}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line);background:rgba(6,30,31,.85);position:sticky;top:0;backdrop-filter:blur(8px);z-index:5}
-.brand{display:flex;gap:14px;align-items:center}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#0f5654,#083232);display:grid;place-items:center;font-size:26px;color:var(--gold);border:1px solid var(--line)}
+:root{--bg:#061e1f;--panel:#0b2e2e;--panel2:#0f3a3a;--line:#1d5555;--text:#eaf6f5;--muted:#9fc6c2;--gold:#e8c35a;--teal:#2dd4bf;--red:#f87171;--green:#34d399;--input:#072424}
+body.light{--bg:#eef6f5;--panel:#ffffff;--panel2:#f4faf9;--line:#c9e2de;--text:#0b2e2e;--muted:#527a76;--input:#ffffff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 520px at 85% -10%,rgba(20,82,79,.75),transparent),var(--bg);color:var(--text);transition:.25s}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);position:sticky;top:0;backdrop-filter:blur(10px);z-index:20}
+.brand{display:flex;gap:14px;align-items:center}.logo{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#0f5654,#083232);display:grid;place-items:center;font-size:27px;color:var(--gold);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.3)}
 h1{margin:0;font-size:22px}h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:2px}
-main{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px}
-.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.card h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600}.big{font-size:34px;font-weight:800;color:var(--gold)}
-section.card{margin-bottom:20px}section h2{margin:0 0 6px;font-size:19px}section p{color:var(--muted);margin:0 0 18px;font-size:14px;line-height:1.7}
+.layout{display:grid;grid-template-columns:230px 1fr;max-width:1420px;margin:0 auto;min-height:calc(100vh - 83px)}
+nav{padding:24px 14px;border-inline-end:1px solid var(--line)}
+nav button{display:flex;width:100%;gap:10px;align-items:center;background:transparent;color:var(--text);border:1px solid transparent;padding:13px 15px;border-radius:13px;margin-bottom:6px;text-align:right}
+nav button.active{background:linear-gradient(145deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--gold)}
+main{padding:26px 24px 70px;min-width:0}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(5px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-bottom:20px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 12px 30px rgba(0,0,0,.22);margin-bottom:20px}
+.kpi{margin:0}.kpi h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600}.big{font-size:34px;font-weight:850;color:var(--gold);line-height:1.15}.delta{font-size:12px;color:var(--teal);margin-top:5px}
+h2{margin:0 0 6px;font-size:20px}h3{margin:18px 0 8px}.desc{color:var(--muted);margin:0 0 18px;font-size:14px;line-height:1.75}
 label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#072424;color:var(--text);font:inherit}
-textarea{min-height:84px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-button{cursor:pointer;border:0;border-radius:12px;padding:12px 22px;font:inherit;font-weight:700;background:linear-gradient(145deg,var(--gold),#c9a13b);color:#231a02}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.5;cursor:wait}
-.switch{display:flex;align-items:center;gap:12px;margin-top:16px}.switch input{width:auto;transform:scale(1.4);accent-color:var(--teal)}
-#login{max-width:440px;margin:9vh auto;text-align:center}.hidden{display:none!important}
-#toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);background:#0f3a3a;border:1px solid var(--teal);padding:13px 22px;border-radius:14px;opacity:0;transition:.3s;z-index:9}
-#toast.show{opacity:1}.err{color:var(--red)}.ok{color:var(--green)}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:right}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:#123f3f;color:var(--teal);font-size:12px}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit}
+textarea{min-height:82px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+button{cursor:pointer;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:750;background:linear-gradient(145deg,var(--gold),#c9a13b);color:#231a02}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}button.small{padding:7px 12px;font-size:13px}button.danger{background:transparent;border:1px solid var(--red);color:var(--red)}
+button:disabled{opacity:.5;cursor:wait}.switch{display:flex;align-items:center;gap:11px;margin-top:16px}.switch input{width:auto;transform:scale(1.35);accent-color:var(--teal)}
+#login{max-width:460px;margin:9vh auto;text-align:center}.hidden{display:none!important}
+#toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);background:var(--panel2);border:1px solid var(--teal);color:var(--text);padding:13px 22px;border-radius:14px;opacity:0;transition:.3s;z-index:50;max-width:90vw}
+#toast.show{opacity:1}.err{color:var(--red)}.ok{color:var(--green)}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}td,th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}th{color:var(--muted);font-weight:650}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;background:rgba(45,212,191,.14);color:var(--teal);font-size:12px;font-weight:700}.badge.gold{background:rgba(232,195,90,.16);color:var(--gold)}.badge.red{background:rgba(248,113,113,.15);color:var(--red)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted);line-height:1.9}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.toolbar>div{flex:1;min-width:190px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 55px;gap:12px;align-items:center;margin:11px 0;font-size:14px}.bar{height:12px;background:rgba(127,180,175,.18);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px}
+.phone{width:250px;margin:auto;border:3px solid var(--line);border-radius:34px;padding:18px 15px 26px;background:#082b2b;color:#eaf6f5;box-shadow:0 18px 38px rgba(0,0,0,.35)}
+.phone .notch{width:80px;height:6px;border-radius:99px;background:#1d5555;margin:0 auto 20px}.ann{background:linear-gradient(145deg,#0f5654,#0a3a3a);border:1px solid #e8c35a;border-radius:17px;padding:16px}.ann b{color:#e8c35a}
+canvas{width:100%;height:250px}.actions{display:flex;gap:6px;flex-wrap:wrap}.readonly-note{border:1px solid var(--gold);color:var(--gold);border-radius:13px;padding:12px 16px;margin-bottom:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:12px}nav button{white-space:nowrap;width:auto}main{padding:20px 14px 60px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">✦</div><div><h1>جيب <span>الطالب</span></h1><div class="sub">لوحة تحكم المدير</div></div></div>
-  <div><span id="who" class="sub"></span> <button id="signout" class="ghost hidden">تسجيل الخروج</button></div>
+  <div class="brand"><div class="logo">✦</div><div><h1>جيب <span>الطالب</span></h1><div class="sub">لوحة التحكم الاحترافية <span class="badge gold">v2</span></div></div></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+    <span id="roleBadge" class="badge gold hidden"></span><span id="who" class="sub"></span>
+    <button id="theme" class="ghost small">☀ الوضع الفاتح</button>
+    <button id="investorToggle" class="ghost small hidden">وضع مشاركة المستثمر</button>
+    <button id="signout" class="ghost small hidden">تسجيل الخروج</button>
+  </div>
 </header>
 
+<div id="login" class="card">
+  <div class="logo" style="margin:0 auto 14px">✦</div><h2>دخول لوحة التحكم</h2>
+  <p class="desc">الدخول للمالك والمصرّح لهم فقط، ولكل شخص صلاحية محددة.</p>
+  <button id="signin">تسجيل الدخول بحساب Google</button><p id="loginErr" class="err"></p>
+</div>
+
+<div id="app" class="layout hidden">
+<nav id="nav">
+  <button data-page="overview" class="active">◈ نظرة عامة</button>
+  <button data-page="users">👥 المستخدمون</button>
+  <button data-page="stats">📊 الإحصائيات</button>
+  <button data-page="control">⚙ التحكم</button>
+  <button data-page="roles">🔐 الصلاحيات</button>
+  <button data-page="log">🧾 سجل النشاط</button>
+</nav>
 <main>
-  <div id="login" class="card">
-    <div class="logo" style="margin:0 auto 14px">✦</div>
-    <h2>دخول المدير</h2>
-    <p>هذه اللوحة خاصة بمالك التطبيق فقط.</p>
-    <button id="signin">تسجيل الدخول بحساب Google</button>
-    <p id="loginErr" class="err"></p>
-  </div>
+<div id="readonlyNote" class="readonly-note hidden">وضع العرض فقط: يمكنك الاطلاع على المؤشرات دون تعديل أي إعداد.</div>
 
-  <div id="app" class="hidden">
-    <div class="grid">
-      <div class="card"><h3>المستخدمون</h3><div class="big" id="stUsers">—</div><div class="sub">من مجموعة الإحصاءات</div></div>
-      <div class="card"><h3>رسائل آشي اليوم</h3><div class="big" id="stAshi">—</div><div class="sub">استخدام الذكاء الاصطناعي</div></div>
-      <div class="card"><h3>حد آشي اليومي</h3><div class="big" id="stLimit">7</div><div class="sub">رسائل مجانية لكل مستخدم</div></div>
-      <div class="card"><h3>حالة التطبيق</h3><div class="big" id="stState" style="font-size:24px;padding-top:8px">—</div><div class="sub">تشغيل / صيانة</div></div>
+<section class="page active" id="page-overview">
+  <div class="grid">
+    <div class="card kpi"><h3>إجمالي المستخدمين</h3><div class="big" id="kUsers">—</div><div class="delta" id="kUsersSub">يشمل الضيوف والمسجلين</div></div>
+    <div class="card kpi"><h3>نشطون اليوم</h3><div class="big" id="kActive">—</div><div class="delta">مستخدمون فريدون</div></div>
+    <div class="card kpi"><h3>رسائل آشي اليوم</h3><div class="big" id="kAshi">—</div><div class="delta" id="kAshiSub">استخدام الذكاء الاصطناعي</div></div>
+    <div class="card kpi"><h3>حالة التطبيق</h3><div class="big" id="kState" style="font-size:25px;padding-top:7px">—</div><div class="delta">تشغيل / صيانة</div></div>
+    <div class="card kpi"><h3>الإيراد الشهري المتكرر MRR</h3><div class="big" id="kMrr">—</div><div class="delta">يُفعَّل مع الاشتراكات</div></div>
+    <div class="card kpi"><h3>المشتركون</h3><div class="big" id="kSubs">—</div><div class="delta" id="kConv">معدل التحويل: —</div></div>
+  </div>
+  <div class="card"><h2>نشاط آخر 7 أيام</h2><p class="desc">المستخدمون النشطون ورسائل آشي يوميًا.</p><div id="chartWrap"><canvas id="chart" width="1000" height="300"></canvas></div></div>
+  <div class="row2">
+    <div class="card"><h2>أكثر الأدوات استخدامًا</h2><div id="topTools"><div class="empty">ستظهر هنا الأدوات الأكثر استخدامًا عند ربط التطبيق بالإحصاءات.</div></div></div>
+    <div class="card"><h2>الأخطاء والانهيارات</h2><div id="crashes"><div class="empty">لا أخطاء مسجلة. ستظهر هنا آخر الأعطال مع الإصدار والجهاز عند ربط التطبيق.</div></div></div>
+  </div>
+</section>
+
+<section class="page" id="page-users">
+  <div class="card">
+    <h2>المستخدمون</h2><p class="desc">كل مستخدمي التطبيق، مسجلين وضيوفًا. الضيف يحصل تلقائيًا على اسم ومعرّف مولّدين من التطبيق، وتظهر نقاطه وحده واستهلاكه هنا.</p>
+    <div class="toolbar">
+      <div><label>بحث عام (اسم، بريد، معرّف)</label><input id="userSearch" placeholder="ابحث…"></div>
+      <div><label>النوع</label><select id="userFilter"><option value="all">الكل</option><option value="guest">ضيوف</option><option value="registered">مسجلون</option><option value="suspended">موقوفون</option></select></div>
+      <button id="exportCsv" class="ghost">تصدير CSV</button>
     </div>
-
-    <section class="card">
-      <h2>إعدادات التطبيق <span class="badge">مباشر</span></h2>
-      <p>تُحفظ في Firestore وتقرأها النسخ القادمة من التطبيق. أي تغيير هنا ينعكس على المستخدمين دون تحديث من المتجر.</p>
-      <div class="row">
-        <div><label>حد رسائل آشي المجانية يوميًا</label><input id="ashiDailyLimit" type="number" min="0" max="200" value="7"></div>
-        <div><label>أدنى إصدار مدعوم (versionCode)</label><input id="minVersionCode" type="number" min="1" value="1"></div>
-      </div>
-      <label>رسالة إعلان داخل التطبيق (اتركها فارغة لإخفائها)</label>
-      <textarea id="announcement" placeholder="مثال: ميزة جديدة وصلت…"></textarea>
-      <div class="switch"><input type="checkbox" id="ashiEnabled" checked><span>آشي مفعّل للمستخدمين</span></div>
-      <div class="switch"><input type="checkbox" id="maintenanceMode"><span>وضع الصيانة (إيقاف مؤقت مع رسالة)</span></div>
-      <div style="margin-top:22px"><button id="save">حفظ الإعدادات</button> <span id="saveMsg" class="sub"></span></div>
-    </section>
-
-    <section class="card">
-      <h2>منح نقاط</h2>
-      <p>امنح نقاطًا لمستخدم ببريده أو معرّفه. تُسجَّل العملية في points_grants ويطبّقها التطبيق عند مزامنته.</p>
-      <div class="row">
-        <div><label>بريد المستخدم أو معرّفه</label><input id="grantUser" placeholder="user@example.com"></div>
-        <div><label>عدد النقاط</label><input id="grantPoints" type="number" min="1" value="50"></div>
-        <div><label>السبب</label><input id="grantReason" placeholder="تعويض / هدية / اختبار"></div>
-      </div>
-      <div style="margin-top:18px"><button id="grant">منح النقاط</button> <span id="grantMsg" class="sub"></span></div>
-    </section>
-
-    <section class="card">
-      <h2>آخر عمليات منح النقاط</h2>
-      <div id="grants"><p>لا توجد عمليات بعد.</p></div>
-    </section>
+    <div id="usersWrap"><div class="empty">جارٍ التحميل…</div></div>
   </div>
+</section>
+
+<section class="page" id="page-stats">
+  <div class="grid">
+    <div class="card kpi"><h3>ضيوف</h3><div class="big" id="sGuests">—</div><div class="delta">بدون تسجيل دخول</div></div>
+    <div class="card kpi"><h3>مسجلون</h3><div class="big" id="sReg">—</div><div class="delta">بحساب Google</div></div>
+    <div class="card kpi"><h3>نقاط متداولة</h3><div class="big" id="sPoints">—</div><div class="delta">مجموع نقاط المستخدمين</div></div>
+    <div class="card kpi"><h3>تكلفة آشي اليوم (تقدير)</h3><div class="big" id="sCost">—</div><div class="delta" id="sBudget">السقف اليومي: —</div></div>
+  </div>
+  <div class="row2">
+    <div class="card"><h2>توزيع إصدارات التطبيق</h2><div id="versions"><div class="empty">سيظهر توزيع الإصدارات عند وصول بيانات المستخدمين.</div></div></div>
+    <div class="card"><h2>الاحتفاظ بالمستخدمين</h2><div id="retention"><div class="empty">جدول الاحتفاظ (يوم 1 / 7 / 30) سيُبنى تلقائيًا من نشاط المستخدمين بعد الربط.</div></div></div>
+  </div>
+  <div class="card"><h2>جدول الأفواج Cohort</h2><div id="cohort"><div class="empty">سيظهر هنا احتفاظ كل دفعة مستخدمين أسبوعيًا عند توفر بيانات النشاط.</div></div></div>
+</section>
+
+<section class="page" id="page-control">
+  <div class="row2">
+  <div class="card">
+    <h2>التحكم بالتطبيق <span class="badge">مباشر</span></h2><p class="desc">تُحفظ في Firestore ويقرأها التطبيق، فتنعكس على المستخدمين دون تحديث من المتجر.</p>
+    <div class="row">
+      <div><label>حد آشي للمسجل يوميًا</label><input id="ashiDailyLimit" type="number" min="0" max="500" value="7"></div>
+      <div><label>حد آشي للضيف يوميًا</label><input id="guestDailyLimit" type="number" min="0" max="500" value="3"></div>
+      <div><label>نقاط ترحيبية للمستخدم الجديد</label><input id="defaultPoints" type="number" min="0" value="0"></div>
+      <div><label>أدنى إصدار مدعوم (versionCode)</label><input id="minVersionCode" type="number" min="1" value="1"></div>
+      <div><label>سقف تكلفة آشي اليومية (دولار)</label><input id="ashiDailyBudgetUsd" type="number" min="0" step="0.1" value="5"></div>
+      <div><label>تكلفة الرسالة التقديرية (دولار)</label><input id="ashiCostPerMessageUsd" type="number" min="0" step="0.0001" value="0.001"></div>
+    </div>
+    <h3>المزايا</h3>
+    <div class="switch"><input type="checkbox" id="ashiEnabled" checked><span>آشي</span></div>
+    <div class="switch"><input type="checkbox" id="syncEnabled" checked><span>المزامنة السحابية</span></div>
+    <div class="switch"><input type="checkbox" id="pointsEnabled" checked><span>نظام النقاط</span></div>
+    <div class="switch"><input type="checkbox" id="introEnabled" checked><span>شرائح التعريف</span></div>
+    <div class="switch"><input type="checkbox" id="forceUpdate"><span>تحديث إجباري لمن هم دون أدنى إصدار</span></div>
+    <div class="switch"><input type="checkbox" id="maintenanceMode"><span>وضع الصيانة</span></div>
+    <label>رسالة الصيانة</label><input id="maintenanceMessage" placeholder="نعود إليكم قريبًا…">
+    <h3>إعلان داخل التطبيق</h3>
+    <label>العنوان</label><input id="announcementTitle" placeholder="ميزة جديدة">
+    <label>النص</label><textarea id="announcement" placeholder="اكتب نص الإعلان…"></textarea>
+    <div class="row">
+      <div><label>يبدأ</label><input id="announcementStart" type="datetime-local"></div>
+      <div><label>ينتهي</label><input id="announcementEnd" type="datetime-local"></div>
+    </div>
+    <div class="switch"><input type="checkbox" id="announcementActive"><span>الإعلان مفعّل</span></div>
+    <div style="margin-top:22px" class="edit-config"><button id="save">حفظ الإعدادات</button> <span id="saveMsg" class="sub"></span></div>
+  </div>
+  <div>
+    <div class="card"><h2>معاينة الإعلان</h2><p class="desc">كما سيظهر على هاتف الطالب.</p>
+      <div class="phone"><div class="notch"></div><div class="sub" style="color:#9fc6c2;margin-bottom:12px">جيب الطالب ✦</div>
+      <div class="ann"><b id="prevTitle">عنوان الإعلان</b><div id="prevBody" style="margin-top:6px;line-height:1.7">نص الإعلان يظهر هنا.</div></div></div>
+    </div>
+    <div class="card edit-users"><h2>منح نقاط سريع</h2><p class="desc">بالبريد أو معرّف المستخدم (يشمل الضيوف).</p>
+      <label>المستخدم</label><input id="grantUser" placeholder="user@example.com أو guest-xxxx">
+      <div class="row"><div><label>النقاط</label><input id="grantPoints" type="number" min="1" value="50"></div>
+      <div><label>السبب</label><input id="grantReason" placeholder="هدية / تعويض"></div></div>
+      <div style="margin-top:16px"><button id="grant">منح النقاط</button></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="page" id="page-roles">
+  <div class="card">
+    <h2>الصلاحيات</h2>
+    <p class="desc"><b>المالك:</b> كل شيء. <b>مدير:</b> تحكم ومستخدمون. <b>محرر:</b> إعدادات وإعلانات فقط. <b>مشاهد / مستثمر:</b> عرض المؤشرات فقط دون أي تعديل، ومناسب لإطلاع المستثمر.</p>
+    <div id="rolesWrap"><div class="empty">جارٍ التحميل…</div></div>
+    <div class="edit-roles">
+      <h3>إضافة صلاحية</h3>
+      <div class="row">
+        <div><label>البريد الإلكتروني</label><input id="roleEmail" placeholder="person@example.com"></div>
+        <div><label>الدور</label><select id="roleSelect"><option value="admin">مدير</option><option value="editor">محرر</option><option value="viewer">مشاهد</option><option value="investor">مستثمر (عرض فقط)</option></select></div>
+      </div>
+      <div style="margin-top:16px"><button id="addRole">إضافة الصلاحية</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-log">
+  <div class="card"><h2>سجل النشاط</h2><p class="desc">كل عملية إدارية: حفظ إعدادات، منح نقاط، تغيير صلاحية، إيقاف مستخدم.</p><div id="logWrap"><div class="empty">لا نشاط مسجل بعد.</div></div></div>
+</section>
 </main>
+</div>
 <div id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, addDoc, query, orderBy, limit, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, addDoc, query, orderBy, limit, getDocs, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {"apiKey": "AIzaSyBMNB2Ps5SXH5mkjg4Q6-KFf_7j44q49n0", "authDomain": "gen-lang-client-0655404979.firebaseapp.com", "projectId": "gen-lang-client-0655404979", "storageBucket": "gen-lang-client-0655404979.firebasestorage.app", "messagingSenderId": "590902358326", "appId": "1:590902358326:android:20ae5599b265cfa1938397"};
-const ADMIN_EMAIL = "ashrf200005@gmail.com";
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app), db = getFirestore(app);
+const OWNER = "ashrf200005@gmail.com";
+const ROLE_AR = {owner:"المالك",admin:"مدير",editor:"محرر",viewer:"مشاهد",investor:"مستثمر"};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
-const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3200); };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3400); };
+let myRole = null, users = [], investorShare = false;
+const canConfig = () => ["owner","admin","editor"].includes(myRole);
+const canUsers = () => ["owner","admin"].includes(myRole);
+const canRoles = () => myRole === "owner";
+const readOnly = () => ["viewer","investor"].includes(myRole) || investorShare;
 
+$("theme").onclick = () => { document.body.classList.toggle("light"); $("theme").textContent = document.body.classList.contains("light") ? "☾ الوضع الداكن" : "☀ الوضع الفاتح"; drawChart(window._days||[]); };
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); $("page-"+b.dataset.page).classList.add("active");
+});
 $("signin").onclick = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch(e){ $("loginErr").textContent = "تعذر تسجيل الدخول: " + e.message; } };
 $("signout").onclick = () => signOut(auth);
+$("investorToggle").onclick = () => { investorShare = !investorShare; $("investorToggle").textContent = investorShare ? "إيقاف وضع المستثمر" : "وضع مشاركة المستثمر"; applyGates(); renderUsers(); toast(investorShare ? "وضع المستثمر: إخفاء البريد وكل أدوات التعديل" : "عاد الوضع الكامل"); };
 
 onAuthStateChanged(auth, async user => {
-  if (!user) { $("login").classList.remove("hidden"); $("app").classList.add("hidden"); $("signout").classList.add("hidden"); $("who").textContent=""; return; }
-  if (user.email !== ADMIN_EMAIL) { $("loginErr").textContent = "هذا الحساب غير مصرّح له بالدخول."; await signOut(auth); return; }
+  if (!user) { $("login").classList.remove("hidden"); $("app").classList.add("hidden"); $("signout").classList.add("hidden"); $("roleBadge").classList.add("hidden"); $("investorToggle").classList.add("hidden"); $("who").textContent=""; myRole=null; return; }
+  if (user.email === OWNER) myRole = "owner";
+  else {
+    try { const s = await getDoc(doc(db,"admins",user.email)); myRole = s.exists() ? (s.data().role || "viewer") : null; } catch(e){ myRole = null; }
+  }
+  if (!myRole) { $("loginErr").textContent = "هذا الحساب غير مصرّح له بالدخول. اطلب من المالك إضافتك في الصلاحيات."; await signOut(auth); return; }
   $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("signout").classList.remove("hidden");
   $("who").textContent = user.email;
-  loadConfig(); loadStats(); loadGrants();
+  $("roleBadge").textContent = ROLE_AR[myRole] + (readOnly() && myRole!=="owner" ? " — عرض فقط" : "");
+  $("roleBadge").classList.remove("hidden");
+  if (["owner","admin"].includes(myRole)) $("investorToggle").classList.remove("hidden");
+  applyGates();
+  loadConfig(); loadUsers(); loadStats(); loadRoles(); loadLog(); loadCrashes();
 });
 
+function applyGates(){
+  document.querySelectorAll(".edit-config").forEach(e=>e.classList.toggle("hidden", !canConfig() || investorShare));
+  document.querySelectorAll(".edit-users").forEach(e=>e.classList.toggle("hidden", !canUsers() || investorShare));
+  document.querySelectorAll(".edit-roles").forEach(e=>e.classList.toggle("hidden", !canRoles() || investorShare));
+  $("readonlyNote").classList.toggle("hidden", !readOnly());
+  document.querySelectorAll("#page-control input,#page-control textarea,#page-control select").forEach(e=>e.disabled = !canConfig() || investorShare);
+}
+async function log(action, details){
+  try { await addDoc(collection(db,"admin_log"), { action, details, by: auth.currentUser.email, role: myRole, createdAt: serverTimestamp() }); } catch(e){}
+}
+
+/* ---------- Config ---------- */
+const CFG_FIELDS = ["ashiDailyLimit","guestDailyLimit","defaultPoints","minVersionCode","ashiDailyBudgetUsd","ashiCostPerMessageUsd","announcementTitle","announcement","maintenanceMessage","announcementStart","announcementEnd"];
+const CFG_CHECKS = ["ashiEnabled","syncEnabled","pointsEnabled","introEnabled","forceUpdate","maintenanceMode","announcementActive"];
 async function loadConfig(){
   try {
     const snap = await getDoc(doc(db,"app_config","main"));
-    if (snap.exists()) {
-      const c = snap.data();
-      $("ashiDailyLimit").value = c.ashiDailyLimit ?? 7;
-      $("minVersionCode").value = c.minVersionCode ?? 1;
-      $("announcement").value = c.announcement ?? "";
-      $("ashiEnabled").checked = c.ashiEnabled !== false;
-      $("maintenanceMode").checked = !!c.maintenanceMode;
+    if (snap.exists()) { const c = snap.data();
+      CFG_FIELDS.forEach(f => { if (c[f] !== undefined) $(f).value = c[f]; });
+      CFG_CHECKS.forEach(f => { $(f).checked = f==="maintenanceMode"||f==="forceUpdate"||f==="announcementActive" ? !!c[f] : c[f] !== false; });
     }
-    refreshCards();
   } catch(e){ toast("تعذر قراءة الإعدادات — تحقق من قواعد Firestore"); }
+  refreshCards(); preview();
 }
 function refreshCards(){
-  $("stLimit").textContent = $("ashiDailyLimit").value;
-  $("stState").textContent = $("maintenanceMode").checked ? "صيانة" : ($("ashiEnabled").checked ? "يعمل" : "آشي متوقف");
-  $("stState").style.color = $("maintenanceMode").checked ? "var(--red)" : "var(--green)";
+  $("kState").textContent = $("maintenanceMode").checked ? "صيانة" : ($("ashiEnabled").checked ? "يعمل" : "آشي متوقف");
+  $("kState").style.color = $("maintenanceMode").checked ? "var(--red)" : "var(--green)";
+  $("sBudget").textContent = "السقف اليومي: $" + ($("ashiDailyBudgetUsd").value || 0);
 }
+function preview(){ $("prevTitle").textContent = $("announcementTitle").value || "عنوان الإعلان"; $("prevBody").textContent = $("announcement").value || "نص الإعلان يظهر هنا."; }
+["announcementTitle","announcement"].forEach(id => $(id).addEventListener("input", preview));
 $("save").onclick = async () => {
+  if (!canConfig() || investorShare) return;
   $("save").disabled = true;
-  try {
-    await setDoc(doc(db,"app_config","main"), {
-      ashiDailyLimit: Number($("ashiDailyLimit").value),
-      minVersionCode: Number($("minVersionCode").value),
-      announcement: $("announcement").value.trim(),
-      ashiEnabled: $("ashiEnabled").checked,
-      maintenanceMode: $("maintenanceMode").checked,
-      updatedAt: serverTimestamp(), updatedBy: auth.currentUser.email
-    }, { merge:true });
-    refreshCards(); toast("حُفظت الإعدادات بنجاح"); $("saveMsg").textContent = "آخر حفظ: " + new Date().toLocaleTimeString("ar");
+  const data = { updatedAt: serverTimestamp(), updatedBy: auth.currentUser.email };
+  CFG_FIELDS.forEach(f => data[f] = ["announcementTitle","announcement","maintenanceMessage","announcementStart","announcementEnd"].includes(f) ? $(f).value.trim() : Number($(f).value));
+  CFG_CHECKS.forEach(f => data[f] = $(f).checked);
+  try { await setDoc(doc(db,"app_config","main"), data, { merge:true }); await log("حفظ إعدادات التطبيق", "حد المسجل " + data.ashiDailyLimit + " / الضيف " + data.guestDailyLimit);
+    refreshCards(); toast("حُفظت الإعدادات بنجاح"); $("saveMsg").textContent = "آخر حفظ: " + new Date().toLocaleTimeString("ar"); loadLog();
   } catch(e){ toast("فشل الحفظ: " + e.message); }
   $("save").disabled = false;
 };
 
-async function loadStats(){
+/* ---------- Users ---------- */
+async function loadUsers(){
   try {
-    const snap = await getDocs(query(collection(db,"stats"), orderBy("date","desc"), limit(1)));
-    if (!snap.empty) { const s = snap.docs[0].data(); $("stUsers").textContent = s.users ?? "—"; $("stAshi").textContent = s.ashiMessagesToday ?? "—"; }
-  } catch(e){ /* empty state stays */ }
+    const snap = await getDocs(query(collection(db,"users"), limit(500)));
+    users = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  } catch(e){ users = []; }
+  renderUsers(); userStats();
 }
-
-$("grant").onclick = async () => {
-  const user = $("grantUser").value.trim(), points = Number($("grantPoints").value);
-  if (!user || !points) { toast("أدخل المستخدم وعدد النقاط"); return; }
-  $("grant").disabled = true;
-  try {
-    await addDoc(collection(db,"points_grants"), { user, points, reason: $("grantReason").value.trim(), grantedBy: auth.currentUser.email, createdAt: serverTimestamp(), applied:false });
-    toast("سُجّلت عملية المنح"); $("grantUser").value=""; loadGrants();
-  } catch(e){ toast("فشل المنح: " + e.message); }
-  $("grant").disabled = false;
+function userName(u){ return u.displayName || u.name || (u.isGuest ? "ضيف " + String(u.id).slice(0,6) : "مستخدم"); }
+function fmtDate(v){ if(!v) return "—"; const d = v.toDate ? v.toDate() : new Date(v); return isNaN(d) ? "—" : d.toLocaleDateString("ar") + " " + d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"}); }
+function renderUsers(){
+  const q = $("userSearch").value.trim().toLowerCase(), f = $("userFilter").value;
+  const list = users.filter(u =>
+    (f==="all" || (f==="guest" && u.isGuest) || (f==="registered" && !u.isGuest) || (f==="suspended" && u.suspended)) &&
+    (!q || [userName(u), u.email, u.id].join(" ").toLowerCase().includes(q)));
+  if (!users.length) { $("usersWrap").innerHTML = `<div class="empty">لا مستخدمين بعد.<br>عند ربط التطبيق سيظهر هنا كل مستخدم تلقائيًا — المسجل باسمه وبريده، والضيف باسم ومعرّف مولّدين — مع نقاطه وحده اليومي واستهلاكه لآشي وآخر نشاطه.</div>`; return; }
+  if (!list.length) { $("usersWrap").innerHTML = `<div class="empty">لا نتائج مطابقة للبحث أو التصفية.</div>`; return; }
+  let html = `<div class="tablewrap"><table><tr><th>الاسم</th><th>البريد / المعرّف</th><th>النوع</th><th>النقاط</th><th>حد آشي</th><th>استهلاك اليوم</th><th>آخر نشاط</th><th>الإصدار</th><th>الحالة</th>${canUsers()&&!investorShare?"<th>إجراءات</th>":""}</tr>`;
+  list.forEach(u => {
+    const limitTxt = u.ashiDailyLimit ?? (u.isGuest ? $("guestDailyLimit").value : $("ashiDailyLimit").value);
+    html += `<tr><td><b>${esc(userName(u))}</b>${u.notes?`<div class="sub">📝 ${esc(u.notes)}</div>`:""}</td>
+      <td>${investorShare || readOnly() && myRole==="investor" ? "•••" : esc(u.email || u.id)}</td>
+      <td><span class="badge ${u.isGuest?"gold":""}">${u.isGuest?"ضيف":"مسجل"}</span></td>
+      <td>${u.points ?? 0}</td><td>${limitTxt}${u.ashiDailyLimit!=null?" (خاص)":""}</td><td>${u.ashiUsedToday ?? 0}</td>
+      <td>${fmtDate(u.lastActive)}</td><td>${esc(u.appVersion || "—")}</td>
+      <td>${u.suspended?'<span class="badge red">موقوف</span>':'<span class="badge">نشط</span>'}</td>
+      ${canUsers()&&!investorShare?`<td><div class="actions">
+        <button class="ghost small" onclick="grantTo('${esc(u.id)}')">+ نقاط</button>
+        <button class="ghost small" onclick="setLimit('${esc(u.id)}')">الحد</button>
+        <button class="ghost small" onclick="setPoints('${esc(u.id)}')">النقاط</button>
+        <button class="ghost small" onclick="setNote('${esc(u.id)}')">ملاحظة</button>
+        <button class="${u.suspended?"ghost":"danger"} small" onclick="toggleBan('${esc(u.id)}',${!!u.suspended})">${u.suspended?"رفع الإيقاف":"إيقاف"}</button>
+      </div></td>`:""}</tr>`;
+  });
+  $("usersWrap").innerHTML = html + "</table></div>";
+}
+$("userSearch").addEventListener("input", renderUsers);
+$("userFilter").addEventListener("change", renderUsers);
+function userStats(){
+  const guests = users.filter(u=>u.isGuest).length;
+  $("kUsers").textContent = users.length || "—"; $("sGuests").textContent = users.length ? guests : "—";
+  $("sReg").textContent = users.length ? users.length - guests : "—";
+  $("sPoints").textContent = users.length ? users.reduce((a,u)=>a+(u.points||0),0).toLocaleString("ar") : "—";
+  $("kUsersSub").textContent = users.length ? guests + " ضيف / " + (users.length-guests) + " مسجل" : "يشمل الضيوف والمسجلين";
+  const byVer = {}; users.forEach(u=>{ const v=u.appVersion||"غير معروف"; byVer[v]=(byVer[v]||0)+1; });
+  if (users.length) $("versions").innerHTML = Object.entries(byVer).sort((a,b)=>b[1]-a[1]).map(([v,n]) =>
+    `<div class="bar-row"><span>${esc(v)}</span><div class="bar"><i style="width:${Math.round(n/users.length*100)}%"></i></div><span>${n}</span></div>`).join("");
+}
+window.grantTo = async id => { const p = Number(prompt("عدد النقاط الممنوحة:")); if (!p) return; await grantPoints(id, p, "منح من قائمة المستخدمين"); };
+window.setPoints = async id => { const p = prompt("رصيد النقاط الجديد:"); if (p===null || p==="") return;
+  try { await updateDoc(doc(db,"users",id), { points:Number(p) }); await log("تعديل نقاط مستخدم", id + " ← " + p); toast("حُدّثت النقاط"); loadUsers(); } catch(e){ toast("فشل: "+e.message); } };
+window.setLimit = async id => { const p = prompt("الحد اليومي الخاص لآشي (فارغ = الحد العام):"); if (p===null) return;
+  try { await updateDoc(doc(db,"users",id), { ashiDailyLimit: p==="" ? null : Number(p) }); await log("تعديل حد آشي لمستخدم", id + " ← " + (p||"عام")); toast("حُدّث الحد"); loadUsers(); } catch(e){ toast("فشل: "+e.message); } };
+window.setNote = async id => { const u = users.find(x=>x.id===id); const p = prompt("ملاحظة إدارية عن المستخدم:", u?.notes || ""); if (p===null) return;
+  try { await updateDoc(doc(db,"users",id), { notes:p }); toast("حُفظت الملاحظة"); loadUsers(); } catch(e){ toast("فشل: "+e.message); } };
+window.toggleBan = async (id, suspended) => { if (!confirm(suspended ? "رفع الإيقاف عن هذا المستخدم؟" : "إيقاف هذا المستخدم عن استخدام التطبيق؟")) return;
+  try { await updateDoc(doc(db,"users",id), { suspended: !suspended }); await log(suspended?"رفع إيقاف مستخدم":"إيقاف مستخدم", id); toast("تم"); loadUsers(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
+async function grantPoints(userKey, points, reason){
+  await addDoc(collection(db,"points_grants"), { user:userKey, points, reason:reason||"", grantedBy:auth.currentUser.email, createdAt:serverTimestamp(), applied:false });
+  const u = users.find(x=>x.id===userKey || x.email===userKey);
+  if (u) { try { await updateDoc(doc(db,"users",u.id), { points: increment(points) }); } catch(e){} }
+  await log("منح نقاط", points + " ← " + userKey + (reason ? " ("+reason+")" : ""));
+  toast("سُجّلت عملية المنح"); loadUsers(); loadLog();
+}
+$("grant").onclick = async () => { const u=$("grantUser").value.trim(), p=Number($("grantPoints").value);
+  if(!u||!p){ toast("أدخل المستخدم وعدد النقاط"); return; }
+  try { await grantPoints(u,p,$("grantReason").value.trim()); $("grantUser").value=""; } catch(e){ toast("فشل المنح: "+e.message); } };
+$("exportCsv").onclick = () => {
+  if (!users.length) { toast("لا مستخدمين للتصدير بعد"); return; }
+  const rows = [["الاسم","البريد","المعرف","النوع","النقاط","حد آشي","استهلاك اليوم","آخر نشاط","الإصدار","الحالة"]];
+  users.forEach(u=>rows.push([userName(u), investorShare?"":(u.email||""), u.id, u.isGuest?"ضيف":"مسجل", u.points??0, u.ashiDailyLimit??"", u.ashiUsedToday??0, fmtDate(u.lastActive), u.appVersion||"", u.suspended?"موقوف":"نشط"]));
+  const csv = "﻿" + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "jeebak-users.csv"; a.click();
 };
 
-async function loadGrants(){
-  try {
-    const snap = await getDocs(query(collection(db,"points_grants"), orderBy("createdAt","desc"), limit(10)));
+/* ---------- Stats ---------- */
+async function loadStats(){
+  let days = [];
+  try { const snap = await getDocs(query(collection(db,"stats"), orderBy("date","desc"), limit(7)));
+    days = snap.docs.map(d=>({id:d.id,...d.data()})).reverse();
+  } catch(e){}
+  window._days = days; drawChart(days);
+  const today = days[days.length-1];
+  if (today) {
+    $("kActive").textContent = today.activeUsers ?? today.users ?? "—";
+    $("kAshi").textContent = today.ashiMessagesToday ?? today.ashiMessages ?? "—";
+    if (today.mrr !== undefined) $("kMrr").textContent = "$" + Number(today.mrr).toLocaleString("en");
+    if (today.subscribers !== undefined) $("kSubs").textContent = today.subscribers;
+    if (today.conversionRate !== undefined) $("kConv").textContent = "معدل التحويل: " + today.conversionRate + "%";
+    const cost = today.ashiCostUsd ?? ((today.ashiMessagesToday ?? today.ashiMessages ?? 0) * Number($("ashiCostPerMessageUsd").value || 0));
+    $("sCost").textContent = "$" + Number(cost).toFixed(2);
+    if (today.topTools) $("topTools").innerHTML = Object.entries(today.topTools).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,n],i,arr)=>
+      `<div class="bar-row"><span>${esc(t)}</span><div class="bar"><i style="width:${Math.round(n/arr[0][1]*100)}%"></i></div><span>${n}</span></div>`).join("");
+    if (today.retention) $("retention").innerHTML = `<div class="tablewrap"><table style="min-width:0"><tr><th>اليوم 1</th><th>اليوم 7</th><th>اليوم 30</th></tr><tr><td>${today.retention.d1??"—"}%</td><td>${today.retention.d7??"—"}%</td><td>${today.retention.d30??"—"}%</td></tr></table></div>`;
+    if (today.cohorts) $("cohort").innerHTML = `<div class="tablewrap"><table><tr><th>الدفعة</th><th>المستخدمون</th><th>أسبوع 1</th><th>أسبوع 2</th><th>أسبوع 4</th></tr>` +
+      today.cohorts.map(c=>`<tr><td>${esc(c.label)}</td><td>${c.users}</td><td>${c.w1??"—"}%</td><td>${c.w2??"—"}%</td><td>${c.w4??"—"}%</td></tr>`).join("") + "</table></div>";
+  }
+}
+function drawChart(days){
+  const c = $("chart"); if (!c) return; const ctx = c.getContext("2d");
+  ctx.clearRect(0,0,c.width,c.height);
+  const light = document.body.classList.contains("light");
+  if (!days.length) { ctx.fillStyle = light ? "#527a76" : "#9fc6c2"; ctx.font = "26px system-ui"; ctx.textAlign="center";
+    ctx.fillText("ستظهر هنا منحنيات النشاط عند ربط التطبيق بالإحصاءات", c.width/2, c.height/2); return; }
+  const max = Math.max(...days.map(d=>Math.max(d.activeUsers??d.users??0, d.ashiMessagesToday??d.ashiMessages??0)), 1);
+  const bw = c.width / (days.length*2+1);
+  days.forEach((d,i)=>{
+    const x = bw*(i*2+1), h1 = (d.activeUsers??d.users??0)/max*220, h2 = (d.ashiMessagesToday??d.ashiMessages??0)/max*220;
+    ctx.fillStyle="#2dd4bf"; ctx.fillRect(x, 255-h1, bw*.8, h1);
+    ctx.fillStyle="#e8c35a"; ctx.fillRect(x+bw*.85, 255-h2, bw*.8, h2);
+    ctx.fillStyle= light?"#527a76":"#9fc6c2"; ctx.font="20px system-ui"; ctx.textAlign="center";
+    ctx.fillText(String(d.date||d.id).slice(5), x+bw*.8, 288);
+  });
+  ctx.font="20px system-ui"; ctx.textAlign="right"; ctx.fillStyle="#2dd4bf"; ctx.fillText("■ نشطون", c.width-20, 28);
+  ctx.fillStyle="#e8c35a"; ctx.fillText("■ رسائل آشي", c.width-150, 28);
+}
+async function loadCrashes(){
+  try { const snap = await getDocs(query(collection(db,"crashes"), orderBy("createdAt","desc"), limit(8)));
+    if (!snap.empty) $("crashes").innerHTML = snap.docs.map(d=>{ const x=d.data();
+      return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="badge red">خطأ</span> <b>${esc(x.title||x.message||"عطل")}</b><div class="sub">${esc(x.appVersion||"")} ${esc(x.device||"")} — ${fmtDate(x.createdAt)}</div></div>`; }).join("");
+  } catch(e){}
+}
+
+/* ---------- Roles ---------- */
+async function loadRoles(){
+  let admins = [];
+  try { const snap = await getDocs(collection(db,"admins")); admins = snap.docs.map(d=>({id:d.id,...d.data()})); } catch(e){}
+  let html = `<div class="tablewrap"><table style="min-width:560px"><tr><th>البريد</th><th>الدور</th><th>أضافه</th><th>منذ</th>${canRoles()&&!investorShare?"<th>إجراءات</th>":""}</tr>`;
+  html += `<tr><td><b>${OWNER}</b></td><td><span class="badge gold">المالك</span></td><td>—</td><td>دائمًا</td>${canRoles()&&!investorShare?"<td></td>":""}</tr>`;
+  admins.filter(a=>a.id!==OWNER).forEach(a=>{
+    html += `<tr><td>${esc(a.email||a.id)}</td><td><span class="badge">${ROLE_AR[a.role]||esc(a.role)}</span></td><td>${esc(a.addedBy||"—")}</td><td>${fmtDate(a.createdAt)}</td>
+    ${canRoles()&&!investorShare?`<td><div class="actions">
+      <select style="width:auto;padding:7px" onchange="changeRole('${esc(a.id)}',this.value)">
+        ${["admin","editor","viewer","investor"].map(r=>`<option value="${r}" ${a.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}
+      </select><button class="danger small" onclick="removeRole('${esc(a.id)}')">حذف</button></div></td>`:""}</tr>`;
+  });
+  $("rolesWrap").innerHTML = html + "</table></div>" + (admins.length<=1 ? `<p class="desc" style="margin-top:12px">لم تُضف صلاحيات بعد. أضف بريد المستثمر بدور «مستثمر» ليرى المؤشرات فقط.</p>` : "");
+}
+$("addRole").onclick = async () => {
+  const email = $("roleEmail").value.trim().toLowerCase(), role = $("roleSelect").value;
+  if (!email.includes("@")) { toast("أدخل بريدًا صحيحًا"); return; }
+  if (email === OWNER) { toast("المالك له كل الصلاحيات دائمًا"); return; }
+  try { await setDoc(doc(db,"admins",email), { email, role, addedBy: auth.currentUser.email, createdAt: serverTimestamp() });
+    await log("إضافة صلاحية", email + " ← " + ROLE_AR[role]); toast("أُضيفت الصلاحية"); $("roleEmail").value=""; loadRoles(); loadLog();
+  } catch(e){ toast("فشل: "+e.message); }
+};
+window.changeRole = async (email, role) => { try { await updateDoc(doc(db,"admins",email), { role });
+  await log("تغيير صلاحية", email + " ← " + ROLE_AR[role]); toast("حُدّث الدور"); loadRoles(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
+window.removeRole = async email => { if (!confirm("حذف صلاحية " + email + "؟")) return;
+  try { await deleteDoc(doc(db,"admins",email)); await log("حذف صلاحية", email); toast("حُذفت"); loadRoles(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
+
+/* ---------- Log ---------- */
+async function loadLog(){
+  try { const snap = await getDocs(query(collection(db,"admin_log"), orderBy("createdAt","desc"), limit(30)));
     if (snap.empty) return;
-    let html = "<table><tr><th>المستخدم</th><th>النقاط</th><th>السبب</th><th>الحالة</th></tr>";
-    snap.forEach(d => { const g=d.data(); html += `<tr><td>${g.user}</td><td>${g.points}</td><td>${g.reason||"—"}</td><td>${g.applied?"طُبّقت":"بانتظار المزامنة"}</td></tr>`; });
-    $("grants").innerHTML = html + "</table>";
-  } catch(e){ /* keep empty state */ }
+    $("logWrap").innerHTML = `<div class="tablewrap"><table style="min-width:620px"><tr><th>العملية</th><th>التفاصيل</th><th>بواسطة</th><th>الوقت</th></tr>` +
+      snap.docs.map(d=>{ const x=d.data(); return `<tr><td><b>${esc(x.action)}</b></td><td>${esc(x.details||"")}</td><td>${investorShare?"•••":esc(x.by||"")}</td><td>${fmtDate(x.createdAt)}</td></tr>`; }).join("") + "</table></div>";
+  } catch(e){}
 }
 </script>
 </body>
