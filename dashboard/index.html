@@ -2,49 +2,610 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>جيب الطالب — لوحة التحكم الاحترافية</title>
 <style>
-:root{--bg:#061e1f;--panel:#0b2e2e;--panel2:#0f3a3a;--line:#1d5555;--text:#eaf6f5;--muted:#9fc6c2;--gold:#e8c35a;--teal:#2dd4bf;--red:#f87171;--green:#34d399;--input:#072424}
-body.light{--bg:#eef6f5;--panel:#ffffff;--panel2:#f4faf9;--line:#c9e2de;--text:#0b2e2e;--muted:#527a76;--input:#ffffff}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1100px 520px at 85% -10%,rgba(20,82,79,.75),transparent),var(--bg);color:var(--text);transition:.25s}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 26px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);position:sticky;top:0;backdrop-filter:blur(10px);z-index:20}
-.brand{display:flex;gap:14px;align-items:center}.logo{width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#0f5654,#083232);display:grid;place-items:center;font-size:27px;color:var(--gold);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.3)}
-h1{margin:0;font-size:22px}h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;margin-top:2px}
-.layout{display:grid;grid-template-columns:230px 1fr;max-width:1420px;margin:0 auto;min-height:calc(100vh - 83px)}
-nav{padding:24px 14px;border-inline-end:1px solid var(--line)}
-nav button{display:flex;width:100%;gap:10px;align-items:center;background:transparent;color:var(--text);border:1px solid transparent;padding:13px 15px;border-radius:13px;margin-bottom:6px;text-align:right}
-nav button.active{background:linear-gradient(145deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--gold)}
-main{padding:26px 24px 70px;min-width:0}.page{display:none}.page.active{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(5px)}}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-bottom:20px}
-.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:0 12px 30px rgba(0,0,0,.22);margin-bottom:20px}
-.kpi{margin:0}.kpi h3{margin:0 0 8px;font-size:14px;color:var(--muted);font-weight:600}.big{font-size:34px;font-weight:850;color:var(--gold);line-height:1.15}.delta{font-size:12px;color:var(--teal);margin-top:5px}
-h2{margin:0 0 6px;font-size:20px}h3{margin:18px 0 8px}.desc{color:var(--muted);margin:0 0 18px;font-size:14px;line-height:1.75}
-label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input);color:var(--text);font:inherit}
-textarea{min-height:82px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-button{cursor:pointer;border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:750;background:linear-gradient(145deg,var(--gold),#c9a13b);color:#231a02}
-button.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}button.small{padding:7px 12px;font-size:13px}button.danger{background:transparent;border:1px solid var(--red);color:var(--red)}
-button:disabled{opacity:.5;cursor:wait}.switch{display:flex;align-items:center;gap:11px;margin-top:16px}.switch input{width:auto;transform:scale(1.35);accent-color:var(--teal)}
-#login{max-width:460px;margin:9vh auto;text-align:center}.hidden{display:none!important}
-#toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);background:var(--panel2);border:1px solid var(--teal);color:var(--text);padding:13px 22px;border-radius:14px;opacity:0;transition:.3s;z-index:50;max-width:90vw}
-#toast.show{opacity:1}.err{color:var(--red)}.ok{color:var(--green)}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}td,th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}th{color:var(--muted);font-weight:650}
-.badge{display:inline-block;padding:3px 11px;border-radius:99px;background:rgba(45,212,191,.14);color:var(--teal);font-size:12px;font-weight:700}.badge.gold{background:rgba(232,195,90,.16);color:var(--gold)}.badge.red{background:rgba(248,113,113,.15);color:var(--red)}
-.empty{border:1.5px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted);line-height:1.9}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.toolbar>div{flex:1;min-width:190px}
-.bar-row{display:grid;grid-template-columns:130px 1fr 55px;gap:12px;align-items:center;margin:11px 0;font-size:14px}.bar{height:12px;background:rgba(127,180,175,.18);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px}
-.phone{width:250px;margin:auto;border:3px solid var(--line);border-radius:34px;padding:18px 15px 26px;background:#082b2b;color:#eaf6f5;box-shadow:0 18px 38px rgba(0,0,0,.35)}
-.phone .notch{width:80px;height:6px;border-radius:99px;background:#1d5555;margin:0 auto 20px}.ann{background:linear-gradient(145deg,#0f5654,#0a3a3a);border:1px solid #e8c35a;border-radius:17px;padding:16px}.ann b{color:#e8c35a}
-canvas{width:100%;height:250px}.actions{display:flex;gap:6px;flex-wrap:wrap}.readonly-note{border:1px solid var(--gold);color:var(--gold);border-radius:13px;padding:12px 16px;margin-bottom:18px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:12px}nav button{white-space:nowrap;width:auto}main{padding:20px 14px 60px}}
+:root{
+  color-scheme:dark;
+  --bg:#061e1f;
+  --bg-accent:rgba(20,90,84,.65);
+  --panel:#0b2e2e;
+  --panel2:#103c3c;
+  --panel3:#082626;
+  --line:#1d5555;
+  --line-soft:rgba(45,212,191,.16);
+  --text:#eaf6f5;
+  --muted:#9fc6c2;
+  --gold:#e8c35a;
+  --gold-strong:#f0cf70;
+  --gold-soft:rgba(232,195,90,.15);
+  --teal:#2dd4bf;
+  --teal-soft:rgba(45,212,191,.14);
+  --red:#f87171;
+  --red-soft:rgba(248,113,113,.15);
+  --green:#34d399;
+  --green-soft:rgba(52,211,153,.15);
+  --amber:#fbbf24;
+  --amber-soft:rgba(251,191,36,.15);
+  --muted-bg:rgba(159,198,194,.12);
+  --input:#072424;
+  --shadow:0 12px 30px rgba(0,0,0,.24);
+  --shadow-lg:0 20px 44px rgba(0,0,0,.38);
+  --radius:18px;
+  --nav-h:68px;
+}
+body.light{
+  color-scheme:light;
+  --bg:#eef6f5;
+  --bg-accent:rgba(45,212,191,.16);
+  --panel:#ffffff;
+  --panel2:#f6fbfa;
+  --panel3:#ebf4f3;
+  --line:#c4dfdb;
+  --line-soft:rgba(15,86,84,.14);
+  --text:#0b2e2e;
+  --muted:#4c736f;
+  --gold:#a8790f;
+  --gold-strong:#8f6507;
+  --gold-soft:rgba(168,121,15,.12);
+  --teal:#0f766e;
+  --teal-soft:rgba(15,118,110,.1);
+  --red:#c23333;
+  --red-soft:rgba(194,51,51,.1);
+  --green:#137953;
+  --green-soft:rgba(19,121,83,.11);
+  --amber:#9a6200;
+  --amber-soft:rgba(154,98,0,.11);
+  --muted-bg:rgba(76,115,111,.11);
+  --input:#ffffff;
+  --shadow:0 8px 24px rgba(11,46,46,.07);
+  --shadow-lg:0 16px 36px rgba(11,46,46,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:radial-gradient(1100px 520px at 85% -10%,var(--bg-accent),transparent),var(--bg);
+  color:var(--text);
+  transition:background .25s,color .25s;
+  min-height:100vh;
+}
+.num{font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Focus states */
+:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+/* Header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:13px 24px;
+  border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:30;
+}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.logo{
+  width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(145deg,#0f5654,#083232);
+  display:grid;place-items:center;font-size:24px;color:#e8c35a;
+  border:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.28);
+}
+h1{margin:0;font-size:20px;line-height:1.2}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sync-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 10px;border-radius:99px;
+  background:var(--panel3);border:1px solid var(--line);
+  font-size:12px;color:var(--muted);
+}
+
+/* Layout & Desktop Nav */
+.layout{
+  display:grid;
+  grid-template-columns:238px minmax(0,1fr);
+  max-width:1440px;
+  margin:0 auto;
+  min-height:calc(100vh - 73px);
+}
+nav{
+  padding:20px 12px;
+  border-inline-end:1px solid var(--line);
+  position:sticky;
+  top:73px;
+  align-self:start;
+  max-height:calc(100vh - 73px);
+  overflow-y:auto;
+}
+nav button{
+  display:flex;width:100%;gap:10px;align-items:center;
+  background:transparent;color:var(--text);
+  border:1px solid transparent;
+  padding:12px 14px;border-radius:13px;margin-bottom:5px;
+  text-align:right;font-weight:650;font-size:14px;
+  transition:background .18s,border-color .18s,color .18s,transform .15s;
+}
+nav button:hover{background:var(--panel3);border-color:var(--line-soft)}
+nav button.active{
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border-color:var(--line);color:var(--gold);
+  box-shadow:0 6px 16px rgba(0,0,0,.14);
+}
+nav button svg,.ico{width:19px;height:19px;flex-shrink:0}
+nav button .nav-dot{
+  width:7px;height:7px;border-radius:99px;background:var(--amber);
+  margin-inline-start:auto;display:none;
+}
+nav button.has-dirty .nav-dot{display:block;animation:pulse 1.6s infinite}
+
+main{padding:24px 24px 110px;min-width:0}
+.page{display:none}
+.page.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite;display:inline-block}
+
+/* Cards & Typography */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px;margin-bottom:20px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px;margin-bottom:20px}
+.card{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
+  min-width:0;
+}
+.card.tight{padding:16px}
+.card.warn-border{border-color:var(--red);box-shadow:0 0 0 1px var(--red-soft),var(--shadow)}
+.card.dirty-card{border-color:var(--amber)}
+.kpi{margin:0}
+.kpi h3{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:650}
+.big{font-size:32px;font-weight:850;color:var(--gold);line-height:1.15;font-variant-numeric:tabular-nums}
+.delta{font-size:12px;color:var(--teal);margin-top:6px}
+h2{margin:0 0 4px;font-size:19px;line-height:1.3}
+h3{margin:18px 0 8px;font-size:15px}
+.desc{color:var(--muted);margin:0 0 16px;font-size:13.5px;line-height:1.7}
+
+/* Section Headers with Icons */
+.sec-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+  padding-bottom:13px;
+  border-bottom:1px solid var(--line-soft);
+}
+.sec-title{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
+.sec-icon{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--gold-soft);color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);
+}
+.sec-icon.teal{background:var(--teal-soft);color:var(--teal);border-color:color-mix(in srgb,var(--teal) 28%,transparent)}
+.sec-icon.red{background:var(--red-soft);color:var(--red);border-color:color-mix(in srgb,var(--red) 28%,transparent)}
+.sec-title h2{margin:0 0 2px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-title p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+.sec-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Forms */
+label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:14px 0 6px;font-weight:600}
+label.first,.field:first-child label{margin-top:0}
+.field{min-width:0}
+.field-hint{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+.field-err{font-size:12px;color:var(--red);margin-top:5px;font-weight:600;display:none}
+.field-err.show{display:block}
+input,textarea,select{
+  width:100%;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:var(--input);
+  color:var(--text);font:inherit;font-size:14px;
+  transition:border-color .18s,box-shadow .18s;
+}
+input:hover:not(:disabled),textarea:hover:not(:disabled),select:hover:not(:disabled){
+  border-color:color-mix(in srgb,var(--teal) 60%,var(--line));
+}
+input:focus,textarea:focus,select:focus{
+  outline:none;border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-soft);
+}
+input.invalid,textarea.invalid,select.invalid{
+  border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft);
+}
+input:disabled,textarea:disabled,select:disabled{opacity:.58;cursor:not-allowed}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+.counter{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.counter.warn{color:var(--amber)}
+.counter.over{color:var(--red)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;align-items:start}
+.row-compose{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:22px;align-items:start}
+
+/* Info / Metric strips */
+.calc-strip{
+  margin-top:14px;padding:12px 14px;border-radius:12px;
+  background:var(--panel3);border:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;
+}
+.calc-strip b{color:var(--gold);font-variant-numeric:tabular-nums}
+.info-banner{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:12px 15px;border-radius:13px;
+  background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 32%,transparent);
+  color:var(--text);font-size:13px;line-height:1.65;margin-bottom:16px;
+}
+.info-banner svg{color:var(--teal);flex-shrink:0;margin-top:2px}
+.readonly-note{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold);
+  border-radius:13px;padding:12px 16px;margin-bottom:18px;font-size:13.5px;font-weight:600;
+}
+
+/* Buttons */
+button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  cursor:pointer;border:1px solid transparent;border-radius:12px;
+  padding:10px 18px;font:inherit;font-size:14px;font-weight:750;
+  background:linear-gradient(145deg,#e8c35a,#c9a13b);color:#231a02;
+  transition:transform .12s,filter .18s,background .18s,border-color .18s,opacity .18s;
+}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:active:not(:disabled){transform:translateY(1px)}
+button.ghost{background:transparent;border-color:var(--line);color:var(--text)}
+button.ghost:hover:not(:disabled){background:var(--panel3);border-color:var(--teal)}
+button.success{background:linear-gradient(145deg,#2dd4bf,#0d9488);color:#042422}
+button.small{padding:7px 12px;font-size:12.5px;border-radius:10px}
+button.xs{padding:5px 9px;font-size:12px;border-radius:8px}
+button.danger{background:transparent;border-color:var(--red);color:var(--red)}
+button.danger:hover:not(:disabled){background:var(--red-soft)}
+button:disabled{opacity:.52;cursor:not-allowed}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Preset chips */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.chip{
+  background:var(--panel3);border:1px solid var(--line);color:var(--muted);
+  padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;cursor:pointer;
+}
+.chip:hover:not(:disabled){border-color:var(--teal);color:var(--text)}
+
+/* Segmented control (Send Now vs Schedule) */
+.segmented{
+  display:inline-flex;background:var(--input);border:1px solid var(--line);
+  border-radius:12px;padding:4px;gap:4px;width:100%;max-width:360px;
+}
+.segmented button{
+  flex:1;background:transparent;color:var(--muted);border:0;
+  padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700;
+}
+.segmented button.active{
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  color:var(--gold);border:1px solid var(--line);
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+
+/* Toggle Switch Cards */
+.toggle-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:12px;
+}
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:14px 15px;border-radius:14px;
+  background:var(--panel3);border:1px solid var(--line);
+  cursor:pointer;transition:border-color .18s,background .18s;
+}
+.toggle-row:hover{border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}
+.toggle-row.is-on{border-color:color-mix(in srgb,var(--teal) 55%,transparent)}
+.toggle-row.is-danger.is-on{border-color:var(--red);background:var(--red-soft)}
+.toggle-row.is-amber.is-on{border-color:var(--amber);background:var(--amber-soft)}
+.toggle-info{min-width:0;flex:1}
+.toggle-title{font-weight:700;font-size:14px;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toggle-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45}
+.toggle-state{
+  font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:99px;
+  background:var(--muted-bg);color:var(--muted);
+}
+.toggle-state.on{background:var(--green-soft);color:var(--green)}
+.toggle-state.danger{background:var(--red-soft);color:var(--red)}
+.toggle-state.amber{background:var(--amber-soft);color:var(--amber)}
+.switch-ui{
+  position:relative;width:48px;height:27px;flex-shrink:0;display:inline-block;
+}
+.switch-ui input{
+  position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2;
+}
+.switch-ui input:disabled{cursor:not-allowed}
+.switch-track{
+  position:absolute;inset:0;border-radius:99px;
+  background:color-mix(in srgb,var(--muted) 32%,transparent);
+  border:1px solid var(--line);
+  transition:background .2s,border-color .2s;
+}
+.switch-track::after{
+  content:"";position:absolute;top:3px;inset-inline-start:3px;
+  width:19px;height:19px;border-radius:99px;
+  background:#ffffff;box-shadow:0 2px 5px rgba(0,0,0,.3);
+  transition:transform .2s cubic-bezier(.34,1.3,.64,1);
+}
+.switch-ui input:checked + .switch-track{
+  background:linear-gradient(145deg,#2dd4bf,#0d9488);
+  border-color:transparent;
+}
+.is-danger .switch-ui input:checked + .switch-track{
+  background:linear-gradient(145deg,#f87171,#dc2626);
+}
+.is-amber .switch-ui input:checked + .switch-track{
+  background:linear-gradient(145deg,#fbbf24,#d97706);
+}
+html[dir="rtl"] .switch-ui input:checked + .switch-track::after{transform:translateX(-21px)}
+html[dir="ltr"] .switch-ui input:checked + .switch-track::after{transform:translateX(21px)}
+.switch-ui input:focus-visible + .switch-track{outline:2px solid var(--gold);outline-offset:2px}
+.switch-ui input:disabled + .switch-track{opacity:.55}
+
+/* Badges */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:99px;
+  background:var(--teal-soft);color:var(--teal);
+  font-size:12px;font-weight:750;white-space:nowrap;
+}
+.badge.gold{background:var(--gold-soft);color:var(--gold)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.muted{background:var(--muted-bg);color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:99px;background:currentColor;display:inline-block}
+.dot.pulse{animation:pulse 1.5s infinite}
+
+/* Sticky Save Bar */
+.sticky-save{
+  position:sticky;
+  bottom:14px;
+  z-index:25;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:13px 18px;
+  border-radius:16px;
+  background:color-mix(in srgb,var(--panel2) 94%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);
+  margin-top:8px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.sticky-save.dirty{
+  border-color:var(--amber);
+  box-shadow:0 0 0 1px var(--amber-soft),var(--shadow-lg);
+}
+.save-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.dirty-indicator{
+  display:inline-flex;align-items:center;gap:7px;
+  font-weight:750;color:var(--amber);
+}
+.dirty-indicator .dot{width:9px;height:9px;background:var(--amber)}
+.clean-indicator{
+  display:inline-flex;align-items:center;gap:7px;
+  font-weight:650;color:var(--green);
+}
+.save-feedback{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.save-feedback.ok{color:var(--green);font-weight:700}
+.save-feedback.err{color:var(--red);font-weight:700}
+
+/* Overview Quick Actions & Live Status */
+.qa-card{
+  display:flex;flex-direction:column;gap:8px;text-align:right;width:100%;
+  background:linear-gradient(155deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:16px;padding:17px;
+  color:var(--text);cursor:pointer;font-weight:600;
+  transition:border-color .18s,transform .15s,box-shadow .18s;
+}
+.qa-card:hover{
+  border-color:var(--gold);transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(0,0,0,.22);filter:none;
+}
+.qa-top{display:flex;justify-content:space-between;align-items:center;width:100%}
+.qa-card strong{font-size:15.5px;color:var(--text)}
+.qa-card span.qa-sub{font-size:12.5px;color:var(--muted);line-height:1.5;font-weight:500}
+.status-card{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.status-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.status-card-head h3{margin:0;font-size:14px;color:var(--muted)}
+.status-card-body{font-size:13.5px;line-height:1.6;color:var(--text);min-height:22px}
+.status-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--muted)}
+
+/* Tables & Empty States */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:740px}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line-soft);text-align:right;vertical-align:middle}
+th{color:var(--muted);font-weight:700;font-size:12.5px;background:var(--panel3)}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:color-mix(in srgb,var(--panel3) 55%,transparent)}
+.empty{
+  border:1.5px dashed var(--line);border-radius:15px;padding:28px 20px;
+  text-align:center;color:var(--muted);line-height:1.85;font-size:13.5px;
+  background:color-mix(in srgb,var(--panel3) 45%,transparent);
+}
+.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+.empty .empty-cta{margin-top:12px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:16px}
+.toolbar>div{flex:1;min-width:185px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Bars */
+.bar-row{display:grid;grid-template-columns:125px 1fr 48px;gap:12px;align-items:center;margin:11px 0;font-size:13.5px}
+.bar{height:11px;background:var(--muted-bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#e8c35a);border-radius:99px}
+
+/* Phone Previews */
+.phone-wrap{position:sticky;top:92px}
+.phone{
+  width:270px;max-width:100%;margin:0 auto;
+  border:3px solid var(--line);border-radius:34px;
+  padding:16px 14px 24px;
+  background:linear-gradient(180deg,#082b2b,#041a1a);
+  color:#eaf6f5;box-shadow:0 18px 38px rgba(0,0,0,.35);
+}
+.phone .notch{width:84px;height:6px;border-radius:99px;background:#1d5555;margin:0 auto 16px}
+.phone-topbar{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#9fc6c2;margin-bottom:14px;padding:0 2px}
+.ann{
+  background:linear-gradient(145deg,#0f5654,#0a3a3a);
+  border:1px solid #e8c35a;border-radius:16px;padding:15px;
+  transition:opacity .2s,border-color .2s;
+}
+.ann.dim{opacity:.52;border-style:dashed;border-color:#5a8582}
+.ann b{color:#e8c35a;font-size:14.5px;display:block}
+.ann-body{margin-top:6px;line-height:1.68;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.ann-meta{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#9fc6c2}
+.push-card{
+  background:rgba(15,58,58,.92);border:1px solid rgba(45,212,191,.38);
+  border-radius:16px;padding:12px 13px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.push-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11px;color:#9fc6c2}
+.push-app{display:flex;align-items:center;gap:6px;font-weight:700;color:#eaf6f5}
+.push-app-ico{
+  width:20px;height:20px;border-radius:6px;
+  background:linear-gradient(145deg,#0f5654,#083232);
+  border:1px solid #e8c35a;color:#e8c35a;
+  display:grid;place-items:center;font-size:11px;
+}
+.push-title{font-weight:800;font-size:13.5px;color:#ffffff;line-height:1.4;word-break:break-word}
+.push-body{font-size:12.5px;color:#d6ecea;margin-top:3px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.phone-home-bar{width:96px;height:4px;border-radius:99px;background:#265b5b;margin:24px auto 0}
+
+/* Audience estimate box */
+.audience-pill{
+  margin-top:8px;padding:9px 12px;border-radius:11px;
+  background:var(--panel3);border:1px solid var(--line-soft);
+  font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+}
+.audience-pill b{color:var(--teal);font-variant-numeric:tabular-nums}
+
+/* Grant match hint */
+.grant-hint{
+  margin-top:6px;font-size:12.5px;color:var(--teal);min-height:18px;
+}
+
+/* Login */
+#login{max-width:440px;margin:10vh auto;text-align:center;padding:34px 28px}
+.hidden{display:none!important}
+canvas{width:100%;height:250px}
+
+/* Toast */
+#toast{
+  position:fixed;bottom:26px;left:50%;
+  transform:translate(-50%,16px);
+  background:var(--panel2);
+  border:1px solid var(--teal);
+  color:var(--text);
+  padding:12px 18px;
+  border-radius:14px;
+  box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+  z-index:80;max-width:min(92vw,460px);
+  display:flex;align-items:center;gap:9px;
+  font-size:13.5px;font-weight:650;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast.success{border-color:var(--green)}
+#toast.error{border-color:var(--red)}
+#toast.warning{border-color:var(--amber)}
+#toast .toast-ico{font-size:16px;flex-shrink:0}
+.err{color:var(--red)}
+.ok{color:var(--green)}
+
+/* Responsive */
+@media(max-width:980px){
+  .row-compose{grid-template-columns:1fr}
+  .phone-wrap{position:static}
+}
+@media(max-width:850px){
+  header{padding:12px 14px}
+  .brand{gap:10px}
+  .logo{width:40px;height:40px;font-size:21px;border-radius:12px}
+  h1{font-size:17px}
+  .sync-pill .hide-sm{display:none}
+  .layout{grid-template-columns:1fr}
+  /* Fixed mobile bottom navigation bar */
+  nav{
+    position:fixed;bottom:0;inset-inline:0;top:auto;
+    max-height:none;z-index:40;
+    display:flex;flex-direction:row;align-items:stretch;
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    border-inline-end:0;border-top:1px solid var(--line);
+    background:color-mix(in srgb,var(--panel) 95%,transparent);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 -8px 24px rgba(0,0,0,.22);
+    gap:2px;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    flex:1 0 64px;flex-direction:column;justify-content:center;
+    gap:3px;padding:7px 6px;margin:0;border-radius:11px;
+    font-size:11px;white-space:nowrap;text-align:center;
+    position:relative;
+  }
+  nav button svg{width:19px;height:19px}
+  nav button .nav-dot{position:absolute;top:5px;inset-inline-end:12px;margin:0}
+  main{padding:16px 13px calc(var(--nav-h) + 100px + env(safe-area-inset-bottom,0px))}
+  .sticky-save{bottom:calc(var(--nav-h) + 10px + env(safe-area-inset-bottom,0px));padding:11px 13px}
+  #toast{bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom,0px))}
+  .card{padding:16px;border-radius:16px}
+  .big{font-size:27px}
+  .toggle-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:96px 1fr 40px;gap:8px}
+}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo">✦</div><div><h1>جيب <span>الطالب</span></h1><div class="sub">لوحة التحكم الاحترافية <span class="badge gold">v2</span></div></div></div>
-  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
-    <span id="roleBadge" class="badge gold hidden"></span><span id="who" class="sub"></span>
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>جيب <span>الطالب</span></h1>
+      <div class="sub">لوحة التحكم الاحترافية <span class="badge gold">v2</span></div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span id="lastUpdated" class="sync-pill hidden" title="آخر تحديث للبيانات"><span class="dot" style="background:var(--teal)"></span><span class="hide-sm">آخر تحديث:</span> <span id="lastUpdatedTime" class="num">—</span></span>
+    <button id="refreshBtn" class="ghost small hidden" title="تحديث كل البيانات">
+      <svg id="refreshIcon" class="ico" style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      <span>تحديث</span>
+    </button>
+    <span id="roleBadge" class="badge gold hidden"></span>
+    <span id="who" class="sub"></span>
     <button id="theme" class="ghost small">☀ الوضع الفاتح</button>
     <button id="investorToggle" class="ghost small hidden">وضع مشاركة المستثمر</button>
     <button id="signout" class="ghost small hidden">تسجيل الخروج</button>
@@ -52,53 +613,202 @@ canvas{width:100%;height:250px}.actions{display:flex;gap:6px;flex-wrap:wrap}.rea
 </header>
 
 <div id="login" class="card">
-  <div class="logo" style="margin:0 auto 14px">✦</div><h2>دخول لوحة التحكم</h2>
+  <div class="logo" style="margin:0 auto 14px">✦</div>
+  <h2>دخول لوحة التحكم</h2>
   <p class="desc">الدخول للمالك والمصرّح لهم فقط، ولكل شخص صلاحية محددة.</p>
-  <button id="signin">تسجيل الدخول بحساب Google</button><p id="loginErr" class="err"></p>
+  <button id="signin">تسجيل الدخول بحساب Google</button>
+  <p id="loginErr" class="err" style="margin-top:14px"></p>
 </div>
 
 <div id="app" class="layout hidden">
-<nav id="nav">
-  <button data-page="overview" class="active">◈ نظرة عامة</button>
-  <button data-page="users">👥 المستخدمون</button>
-  <button data-page="stats">📊 الإحصائيات</button>
-  <button data-page="control">⚙ التحكم</button>
-  <button data-page="notifications">🔔 الإشعارات</button>
-  <button data-page="roles">🔐 الصلاحيات</button>
-  <button data-page="log">🧾 سجل النشاط</button>
+<nav id="nav" aria-label="التنقل الرئيسي">
+  <button data-page="overview" class="active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>نظرة عامة</span>
+  </button>
+  <button data-page="users">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>المستخدمون</span>
+  </button>
+  <button data-page="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+    <span>الإحصائيات</span>
+  </button>
+  <button data-page="control" id="navControlBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    <span>التحكم</span>
+    <i class="nav-dot" title="تغييرات غير محفوظة"></i>
+  </button>
+  <button data-page="notifications">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+    <span>الإشعارات</span>
+  </button>
+  <button data-page="roles">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>الصلاحيات</span>
+  </button>
+  <button data-page="log">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+    <span>السجل</span>
+  </button>
 </nav>
-<main>
-<div id="readonlyNote" class="readonly-note hidden">وضع العرض فقط: يمكنك الاطلاع على المؤشرات دون تعديل أي إعداد.</div>
 
+<main>
+<div id="readonlyNote" class="readonly-note hidden">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  <span>وضع العرض فقط: يمكنك الاطلاع على المؤشرات دون تعديل أي إعداد.</span>
+</div>
+
+<!-- ==================== OVERVIEW ==================== -->
 <section class="page active" id="page-overview">
+  <div class="sec-head" style="border-bottom:0;padding-bottom:4px;margin-bottom:14px">
+    <div class="sec-title">
+      <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></div>
+      <div>
+        <h2>نظرة عامة</h2>
+        <p>ملخص فوري لحالة التطبيق والمستخدمين والإعلانات والإشعارات مع اختصارات سريعة.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Action Cards -->
+  <div class="grid-3">
+    <button type="button" class="qa-card" id="qaAnnouncement">
+      <div class="qa-top">
+        <span class="sec-icon" style="width:36px;height:36px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+        <span class="badge gold">إجراء سريع</span>
+      </div>
+      <strong>إدارة الإعلان داخل التطبيق</strong>
+      <span class="qa-sub">اكتب إعلانًا جديدًا، عاينه على الهاتف، أو انشره فورًا للمستخدمين.</span>
+    </button>
+    <button type="button" class="qa-card" id="qaNotification">
+      <div class="qa-top">
+        <span class="sec-icon teal" style="width:36px;height:36px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <span class="badge">إشعار</span>
+      </div>
+      <strong>إرسال إشعار للطلاب</strong>
+      <span class="qa-sub">صِغ إشعارًا فوريًا أو مجدولًا مع معاينة الجمهور والهاتف قبل الإرسال.</span>
+    </button>
+    <button type="button" class="qa-card" id="qaControl">
+      <div class="qa-top">
+        <span class="sec-icon" style="width:36px;height:36px"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span class="badge muted">الإعدادات</span>
+      </div>
+      <strong>لوحة التحكم والمزايا</strong>
+      <span class="qa-sub">عدّل حدود آشي وسقف التكلفة، شغّل أو أوقف المزايا، وفعّل الصيانة.</span>
+    </button>
+  </div>
+
+  <!-- Live Operational Status Cards -->
+  <div class="grid-3">
+    <div class="status-card">
+      <div class="status-card-head">
+        <h3>حالة الإعلان الحالي</h3>
+        <span id="ovAnnBadge" class="badge muted">متوقف</span>
+      </div>
+      <div class="status-card-body" id="ovAnnBody">لا يوجد إعلان نشط حاليًا.</div>
+      <div class="status-card-foot">
+        <span id="ovAnnTime">—</span>
+        <button type="button" class="ghost xs" id="ovAnnGo">تعديل</button>
+      </div>
+    </div>
+    <div class="status-card" id="ovMaintCard">
+      <div class="status-card-head">
+        <h3>وضع الصيانة والتحديث</h3>
+        <span id="ovMaintBadge" class="badge green">يعمل طبيعيًا</span>
+      </div>
+      <div class="status-card-body" id="ovMaintBody">التطبيق متاح لجميع المستخدمين.</div>
+      <div class="status-card-foot">
+        <span id="ovMinVer">أدنى إصدار: —</span>
+        <button type="button" class="ghost xs" id="ovMaintGo">إدارة</button>
+      </div>
+    </div>
+    <div class="status-card">
+      <div class="status-card-head">
+        <h3>آخر إشعار</h3>
+        <span id="ovNotifBadge" class="badge muted">لا يوجد</span>
+      </div>
+      <div class="status-card-body" id="ovNotifBody">لم يُرسل أو يُجدول أي إشعار بعد.</div>
+      <div class="status-card-foot">
+        <span id="ovNotifTime">—</span>
+        <button type="button" class="ghost xs" id="ovNotifGo">فتح السجل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
   <div class="grid">
     <div class="card kpi"><h3>إجمالي المستخدمين</h3><div class="big" id="kUsers">—</div><div class="delta" id="kUsersSub">يشمل الضيوف والمسجلين</div></div>
     <div class="card kpi"><h3>نشطون اليوم</h3><div class="big" id="kActive">—</div><div class="delta">مستخدمون فريدون</div></div>
     <div class="card kpi"><h3>رسائل آشي اليوم</h3><div class="big" id="kAshi">—</div><div class="delta" id="kAshiSub">استخدام الذكاء الاصطناعي</div></div>
-    <div class="card kpi"><h3>حالة التطبيق</h3><div class="big" id="kState" style="font-size:25px;padding-top:7px">—</div><div class="delta">تشغيل / صيانة</div></div>
+    <div class="card kpi"><h3>حالة التطبيق</h3><div class="big" id="kState" style="font-size:24px;padding-top:6px">—</div><div class="delta">تشغيل / صيانة</div></div>
     <div class="card kpi"><h3>الإيراد الشهري المتكرر MRR</h3><div class="big" id="kMrr">—</div><div class="delta">يُفعَّل مع الاشتراكات</div></div>
     <div class="card kpi"><h3>المشتركون</h3><div class="big" id="kSubs">—</div><div class="delta" id="kConv">معدل التحويل: —</div></div>
   </div>
-  <div class="card"><h2>نشاط آخر 7 أيام</h2><p class="desc">المستخدمون النشطون ورسائل آشي يوميًا.</p><div id="chartWrap"><canvas id="chart" width="1000" height="300"></canvas></div></div>
+
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><polyline points="7 14 11 10 15 13 21 7"/></svg></div>
+        <div><h2>نشاط آخر 7 أيام</h2><p>المستخدمون النشطون ورسائل آشي يوميًا.</p></div>
+      </div>
+    </div>
+    <div id="chartWrap"><canvas id="chart" width="1000" height="300"></canvas></div>
+  </div>
+
   <div class="row2">
-    <div class="card"><h2>أكثر الأدوات استخدامًا</h2><div id="topTools"><div class="empty">ستظهر هنا الأدوات الأكثر استخدامًا عند ربط التطبيق بالإحصاءات.</div></div></div>
-    <div class="card"><h2>الأخطاء والانهيارات</h2><div id="crashes"><div class="empty">لا أخطاء مسجلة. ستظهر هنا آخر الأعطال مع الإصدار والجهاز عند ربط التطبيق.</div></div></div>
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div><h2>أكثر الأدوات استخدامًا</h2><p>ترتيب المزايا الأعلى تفاعلًا اليوم.</p></div>
+        </div>
+      </div>
+      <div id="topTools"><div class="empty"><strong>لا توجد بيانات أدوات بعد</strong>ستظهر هنا الأدوات الأكثر استخدامًا تلقائيًا بعد إرسال التطبيق لإحصاءات <code>stats</code>.</div></div>
+    </div>
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <div class="sec-icon red"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div><h2>الأخطاء والانهيارات</h2><p>آخر الأعطال الواردة من أجهزة المستخدمين.</p></div>
+        </div>
+      </div>
+      <div id="crashes"><div class="empty"><strong>الحالة مستقرة — لا أخطاء مسجلة</strong>عند تسجيل أي عطل من التطبيق سيظهر هنا مع الإصدار والجهاز والوقت.</div></div>
+    </div>
   </div>
 </section>
 
+<!-- ==================== USERS ==================== -->
 <section class="page" id="page-users">
   <div class="card">
-    <h2>المستخدمون</h2><p class="desc">كل مستخدمي التطبيق، مسجلين وضيوفًا. الضيف يحصل تلقائيًا على اسم ومعرّف مولّدين من التطبيق، وتظهر نقاطه وحده واستهلاكه هنا.</p>
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div>
+          <h2>المستخدمون</h2>
+          <p>كل مستخدمي التطبيق، مسجلين وضيوفًا. يمكنك البحث والتصفية ومنح النقاط وتخصيص حد آشي أو الإيقاف.</p>
+        </div>
+      </div>
+      <div class="sec-actions">
+        <button id="exportCsv" class="ghost small">تصدير CSV</button>
+      </div>
+    </div>
     <div class="toolbar">
-      <div><label>بحث عام (اسم، بريد، معرّف)</label><input id="userSearch" placeholder="ابحث…"></div>
-      <div><label>النوع</label><select id="userFilter"><option value="all">الكل</option><option value="guest">ضيوف</option><option value="registered">مسجلون</option><option value="suspended">موقوفون</option></select></div>
-      <button id="exportCsv" class="ghost">تصدير CSV</button>
+      <div><label class="first">بحث عام (اسم، بريد، معرّف)</label><input id="userSearch" placeholder="ابحث بالاسم أو البريد أو المعرّف…"></div>
+      <div><label class="first">النوع</label><select id="userFilter"><option value="all">الكل</option><option value="guest">ضيوف</option><option value="registered">مسجلون</option><option value="suspended">موقوفون</option></select></div>
     </div>
     <div id="usersWrap"><div class="empty">جارٍ التحميل…</div></div>
   </div>
 </section>
 
+<!-- ==================== STATS ==================== -->
 <section class="page" id="page-stats">
+  <div class="sec-head" style="border-bottom:0;padding-bottom:4px;margin-bottom:14px">
+    <div class="sec-title">
+      <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></div>
+      <div><h2>الإحصائيات التفصيلية</h2><p>توزيع الضيوف والمسجلين، النقاط المتداولة، تكلفة آشي اليومية، والإصدارات.</p></div>
+    </div>
+  </div>
   <div class="grid">
     <div class="card kpi"><h3>ضيوف</h3><div class="big" id="sGuests">—</div><div class="delta">بدون تسجيل دخول</div></div>
     <div class="card kpi"><h3>مسجلون</h3><div class="big" id="sReg">—</div><div class="delta">بحساب Google</div></div>
@@ -106,97 +816,492 @@ canvas{width:100%;height:250px}.actions{display:flex;gap:6px;flex-wrap:wrap}.rea
     <div class="card kpi"><h3>تكلفة آشي اليوم (تقدير)</h3><div class="big" id="sCost">—</div><div class="delta" id="sBudget">السقف اليومي: —</div></div>
   </div>
   <div class="row2">
-    <div class="card"><h2>توزيع إصدارات التطبيق</h2><div id="versions"><div class="empty">سيظهر توزيع الإصدارات عند وصول بيانات المستخدمين.</div></div></div>
-    <div class="card"><h2>الاحتفاظ بالمستخدمين</h2><div id="retention"><div class="empty">جدول الاحتفاظ (يوم 1 / 7 / 30) سيُبنى تلقائيًا من نشاط المستخدمين بعد الربط.</div></div></div>
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+          <div><h2>توزيع إصدارات التطبيق</h2><p>لمعرفة عدد الأجهزة التي تحتاج تحديثًا.</p></div>
+        </div>
+      </div>
+      <div id="versions"><div class="empty"><strong>بانتظار بيانات المستخدمين</strong>سيظهر توزيع الإصدارات تلقائيًا فور مزامنة مستندات <code>users</code>.</div></div>
+    </div>
+    <div class="card">
+      <div class="sec-head">
+        <div class="sec-title">
+          <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div><h2>الاحتفاظ بالمستخدمين</h2><p>نسبة العودة بعد اليوم الأول والسابع والثلاثين.</p></div>
+        </div>
+      </div>
+      <div id="retention"><div class="empty"><strong>لا بيانات احتفاظ بعد</strong>سيُبنى الجدول تلقائيًا من حقل <code>retention</code> في إحصاءات <code>stats</code>.</div></div>
+    </div>
   </div>
-  <div class="card"><h2>جدول الأفواج Cohort</h2><div id="cohort"><div class="empty">سيظهر هنا احتفاظ كل دفعة مستخدمين أسبوعيًا عند توفر بيانات النشاط.</div></div></div>
-</section>
-
-<section class="page" id="page-control">
-  <div class="row2">
   <div class="card">
-    <h2>التحكم بالتطبيق <span class="badge">مباشر</span></h2><p class="desc">تُحفظ في Firestore ويقرأها التطبيق، فتنعكس على المستخدمين دون تحديث من المتجر.</p>
-    <div class="row">
-      <div><label>حد آشي للمسجل يوميًا</label><input id="ashiDailyLimit" type="number" min="0" max="500" value="7"></div>
-      <div><label>حد آشي للضيف يوميًا</label><input id="guestDailyLimit" type="number" min="0" max="500" value="3"></div>
-      <div><label>نقاط ترحيبية للمستخدم الجديد</label><input id="defaultPoints" type="number" min="0" value="0"></div>
-      <div><label>أدنى إصدار مدعوم (versionCode)</label><input id="minVersionCode" type="number" min="1" value="1"></div>
-      <div><label>سقف تكلفة آشي اليومية (دولار)</label><input id="ashiDailyBudgetUsd" type="number" min="0" step="0.1" value="5"></div>
-      <div><label>تكلفة الرسالة التقديرية (دولار)</label><input id="ashiCostPerMessageUsd" type="number" min="0" step="0.0001" value="0.001"></div>
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="4" x2="9" y2="22"/></svg></div>
+        <div><h2>جدول الأفواج Cohort</h2><p>متابعة احتفاظ كل دفعة مستخدمين أسبوعيًا.</p></div>
+      </div>
     </div>
-    <h3>المزايا</h3>
-    <div class="switch"><input type="checkbox" id="ashiEnabled" checked><span>آشي</span></div>
-    <div class="switch"><input type="checkbox" id="syncEnabled" checked><span>المزامنة السحابية</span></div>
-    <div class="switch"><input type="checkbox" id="pointsEnabled" checked><span>نظام النقاط</span></div>
-    <div class="switch"><input type="checkbox" id="introEnabled" checked><span>شرائح التعريف</span></div>
-    <div class="switch"><input type="checkbox" id="forceUpdate"><span>تحديث إجباري لمن هم دون أدنى إصدار</span></div>
-    <div class="switch"><input type="checkbox" id="maintenanceMode"><span>وضع الصيانة</span></div>
-    <label>رسالة الصيانة</label><input id="maintenanceMessage" placeholder="نعود إليكم قريبًا…">
-    <h3>إعلان داخل التطبيق</h3>
-    <label>العنوان</label><input id="announcementTitle" placeholder="ميزة جديدة">
-    <label>النص</label><textarea id="announcement" placeholder="اكتب نص الإعلان…"></textarea>
-    <div class="row">
-      <div><label>يبدأ</label><input id="announcementStart" type="datetime-local"></div>
-      <div><label>ينتهي</label><input id="announcementEnd" type="datetime-local"></div>
-    </div>
-    <div class="switch"><input type="checkbox" id="announcementActive"><span>الإعلان مفعّل</span></div>
-    <div style="margin-top:22px" class="edit-config"><button id="save">حفظ الإعدادات</button> <span id="saveMsg" class="sub"></span></div>
-  </div>
-  <div>
-    <div class="card"><h2>معاينة الإعلان</h2><p class="desc">كما سيظهر على هاتف الطالب.</p>
-      <div class="phone"><div class="notch"></div><div class="sub" style="color:#9fc6c2;margin-bottom:12px">جيب الطالب ✦</div>
-      <div class="ann"><b id="prevTitle">عنوان الإعلان</b><div id="prevBody" style="margin-top:6px;line-height:1.7">نص الإعلان يظهر هنا.</div></div></div>
-    </div>
-    <div class="card edit-users"><h2>منح نقاط سريع</h2><p class="desc">بالبريد أو معرّف المستخدم (يشمل الضيوف).</p>
-      <label>المستخدم</label><input id="grantUser" placeholder="user@example.com أو guest-xxxx">
-      <div class="row"><div><label>النقاط</label><input id="grantPoints" type="number" min="1" value="50"></div>
-      <div><label>السبب</label><input id="grantReason" placeholder="هدية / تعويض"></div></div>
-      <div style="margin-top:16px"><button id="grant">منح النقاط</button></div>
-    </div>
-  </div>
+    <div id="cohort"><div class="empty"><strong>لا بيانات أفواج بعد</strong>سيظهر الجدول هنا عند توفر حقل <code>cohorts</code> ضمن مستندات <code>stats</code>.</div></div>
   </div>
 </section>
 
+<!-- ==================== CONTROL ==================== -->
+<section class="page" id="page-control">
+  <div class="sec-head" style="border-bottom:0;padding-bottom:4px;margin-bottom:14px">
+    <div class="sec-title">
+      <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg></div>
+      <div>
+        <h2>التحكم بالتطبيق <span class="badge">مباشر</span></h2>
+        <p>تُحفظ الإعدادات في <code>app_config/main</code> وتنعكس فورًا على الطلاب دون تحديث من المتجر.</p>
+      </div>
+    </div>
+    <div class="sec-actions">
+      <span id="controlDirtyTop" class="badge amber hidden"><span class="dot pulse"></span>تغييرات غير محفوظة</span>
+    </div>
+  </div>
+
+  <!-- (a) Ashi limits & cost guardrails -->
+  <div class="card" id="sec-limits">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12l6-6"/><path d="M17 2h5v5"/></svg></div>
+        <div>
+          <h2>حدود آشي وضوابط التكلفة</h2>
+          <p>تحكم في الحصة اليومية لكل مستخدم، النقاط الترحيبية، وسقف الصرف اليومي لحماية الميزانية.</p>
+        </div>
+      </div>
+      <div class="sec-actions edit-config">
+        <span class="save-feedback" id="msgLimits"></span>
+        <button type="button" class="ghost small" data-save-group="limits">حفظ الحدود</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="first" for="ashiDailyLimit">حد آشي للمسجل يوميًا</label>
+        <input id="ashiDailyLimit" type="number" min="0" max="500" step="1" value="7" class="num">
+        <div class="field-hint">عدد الرسائل المسموح بها يوميًا (0–500).</div>
+        <div class="field-err" id="err-ashiDailyLimit"></div>
+      </div>
+      <div class="field">
+        <label class="first" for="guestDailyLimit">حد آشي للضيف يوميًا</label>
+        <input id="guestDailyLimit" type="number" min="0" max="500" step="1" value="3" class="num">
+        <div class="field-hint">عدد الرسائل للزائر قبل تسجيل الدخول (0–500).</div>
+        <div class="field-err" id="err-guestDailyLimit"></div>
+      </div>
+      <div class="field">
+        <label class="first" for="defaultPoints">نقاط ترحيبية للمستخدم الجديد</label>
+        <input id="defaultPoints" type="number" min="0" step="1" value="0" class="num">
+        <div class="field-hint">تُمنح تلقائيًا عند إنشاء الحساب لأول مرة.</div>
+        <div class="field-err" id="err-defaultPoints"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:4px">
+      <div class="field">
+        <label for="ashiDailyBudgetUsd">سقف تكلفة آشي اليومية (USD)</label>
+        <input id="ashiDailyBudgetUsd" type="number" min="0" step="0.1" value="5" class="num">
+        <div class="field-hint">الحد الأقصى للإنفاق اليومي بالدولار.</div>
+        <div class="field-err" id="err-ashiDailyBudgetUsd"></div>
+      </div>
+      <div class="field">
+        <label for="ashiCostPerMessageUsd">تكلفة الرسالة التقديرية (USD)</label>
+        <input id="ashiCostPerMessageUsd" type="number" min="0" step="0.0001" value="0.001" class="num">
+        <div class="field-hint">تُستخدم لتقدير التكلفة في الإحصائيات.</div>
+        <div class="field-err" id="err-ashiCostPerMessageUsd"></div>
+      </div>
+    </div>
+    <div class="calc-strip">
+      <span>الطاقة الاستيعابية التقديرية للسقف اليومي: <b id="estMaxMsgs">5,000</b> رسالة/يوم</span>
+      <span class="sub" id="estRatio">حد المسجل يعادل 2.3× حد الضيف</span>
+    </div>
+  </div>
+
+  <!-- (b) Features on/off -->
+  <div class="card" id="sec-features">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="16" cy="12" r="3"/></svg></div>
+        <div>
+          <h2>تشغيل وإيقاف المزايا</h2>
+          <p>فعّل أو أوقف أي ميزة رئيسية داخل التطبيق فورًا دون الحاجة لنشر تحديث.</p>
+        </div>
+      </div>
+      <div class="sec-actions edit-config">
+        <span class="save-feedback" id="msgFeatures"></span>
+        <button type="button" class="ghost small" data-save-group="features">حفظ المزايا</button>
+      </div>
+    </div>
+    <div class="toggle-grid">
+      <label class="toggle-row" for="ashiEnabled" id="row-ashiEnabled">
+        <div class="toggle-info">
+          <div class="toggle-title">المساعد الذكي آشي <span class="toggle-state" id="st-ashiEnabled">مفعّل</span></div>
+          <div class="toggle-desc">يتيح المحادثة والمساعدة الذكية للطلاب.</div>
+        </div>
+        <span class="switch-ui"><input type="checkbox" id="ashiEnabled" checked><span class="switch-track"></span></span>
+      </label>
+
+      <label class="toggle-row" for="syncEnabled" id="row-syncEnabled">
+        <div class="toggle-info">
+          <div class="toggle-title">المزامنة السحابية <span class="toggle-state" id="st-syncEnabled">مفعّل</span></div>
+          <div class="toggle-desc">مزامنة بيانات المستخدمين والنقاط مع Firestore.</div>
+        </div>
+        <span class="switch-ui"><input type="checkbox" id="syncEnabled" checked><span class="switch-track"></span></span>
+      </label>
+
+      <label class="toggle-row" for="pointsEnabled" id="row-pointsEnabled">
+        <div class="toggle-info">
+          <div class="toggle-title">نظام النقاط <span class="toggle-state" id="st-pointsEnabled">مفعّل</span></div>
+          <div class="toggle-desc">جمع واستبدال النقاط والمكافآت داخل التطبيق.</div>
+        </div>
+        <span class="switch-ui"><input type="checkbox" id="pointsEnabled" checked><span class="switch-track"></span></span>
+      </label>
+
+      <label class="toggle-row" for="introEnabled" id="row-introEnabled">
+        <div class="toggle-info">
+          <div class="toggle-title">شرائح التعريف <span class="toggle-state" id="st-introEnabled">مفعّل</span></div>
+          <div class="toggle-desc">شاشة الترحيب التعريفية للمستخدمين الجدد.</div>
+        </div>
+        <span class="switch-ui"><input type="checkbox" id="introEnabled" checked><span class="switch-track"></span></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- (c) In-app announcement composer -->
+  <div class="card" id="sec-announcement">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></svg></div>
+        <div>
+          <h2>الإعلان داخل التطبيق <span id="annStatusBadge" class="badge muted">متوقف</span></h2>
+          <p id="annStatusDesc">الإعلان غير مفعّل حاليًا ولن يظهر للمستخدمين.</p>
+        </div>
+      </div>
+      <div class="sec-actions edit-config">
+        <span class="save-feedback" id="msgAnnouncement"></span>
+        <button type="button" class="ghost small" data-save-group="announcement">حفظ كمسودة/إعداد</button>
+      </div>
+    </div>
+
+    <div class="row-compose">
+      <div>
+        <div class="field">
+          <label class="first" for="announcementTitle">عنوان الإعلان <span class="counter" id="cntAnnTitle">0 / 60</span></label>
+          <input id="announcementTitle" placeholder="مثال: ميزة جديدة في آشي ✨">
+          <div class="field-err" id="err-announcementTitle"></div>
+        </div>
+        <div class="field">
+          <label for="announcement">نص الإعلان <span class="counter" id="cntAnnBody">0 / 280</span></label>
+          <textarea id="announcement" placeholder="اكتب نص الإعلان الذي سيظهر للطلاب داخل التطبيق…"></textarea>
+          <div class="field-err" id="err-announcement"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="announcementStart">يبدأ في (توقيت محلي)</label>
+            <input id="announcementStart" type="datetime-local">
+            <div class="field-err" id="err-announcementStart"></div>
+          </div>
+          <div class="field">
+            <label for="announcementEnd">ينتهي في (اختياري)</label>
+            <input id="announcementEnd" type="datetime-local">
+            <div class="field-err" id="err-announcementEnd"></div>
+          </div>
+        </div>
+        <div class="chips edit-config" aria-label="اختصارات وقت الإعلان">
+          <button type="button" class="chip" id="annStartNow">بدء الآن</button>
+          <button type="button" class="chip" id="annEnd24h">مدة 24 ساعة</button>
+          <button type="button" class="chip" id="annEnd7d">مدة 7 أيام</button>
+          <button type="button" class="chip" id="annClearDates">مسح التواريخ</button>
+        </div>
+
+        <label class="toggle-row is-amber" for="announcementActive" id="row-announcementActive" style="margin-top:16px">
+          <div class="toggle-info">
+            <div class="toggle-title">تفعيل الإعلان <span class="toggle-state" id="st-announcementActive">متوقف</span></div>
+            <div class="toggle-desc">يُعرض تلقائيًا إذا كان ضمن فترة البداية والنهاية المحددة.</div>
+          </div>
+          <span class="switch-ui"><input type="checkbox" id="announcementActive"><span class="switch-track"></span></span>
+        </label>
+
+        <div class="btn-group edit-config" style="margin-top:16px">
+          <button type="button" class="success" id="publishAnnBtn">
+            <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span>نشر الإعلان الآن</span>
+          </button>
+          <button type="button" class="danger" id="deactivateAnnBtn">
+            <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span>إيقاف الإعلان</span>
+          </button>
+        </div>
+        <div class="field-hint">«نشر الإعلان الآن» يفعّل الإعلان ويضبط وقت البدء على الآن (إن كان فارغًا) ثم يحفظ مباشرة في Firestore.</div>
+      </div>
+
+      <div class="phone-wrap">
+        <div style="text-align:center;margin-bottom:10px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="sub" style="font-weight:700">معاينة مباشرة على الهاتف</span>
+          <span id="prevAnnBadge" class="badge muted">متوقف</span>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-topbar"><span>9:41</span><span>جيب الطالب ✦</span></div>
+          <div class="ann" id="prevAnnCard">
+            <b id="prevTitle">عنوان الإعلان</b>
+            <div id="prevBody" class="ann-body">نص الإعلان يظهر هنا.</div>
+            <div class="ann-meta" id="prevAnnMeta">الحالة: متوقف</div>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- (d) Maintenance & forced update -->
+  <div class="card" id="sec-maintenance">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon red"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div>
+          <h2>الصيانة والتحديث الإجباري</h2>
+          <p>استخدم هذه الخيارات بحذر لإيقاف التطبيق مؤقتًا للصيانة أو إلزام الإصدارات القديمة بالتحديث.</p>
+        </div>
+      </div>
+      <div class="sec-actions edit-config">
+        <span class="save-feedback" id="msgMaintenance"></span>
+        <button type="button" class="ghost small" data-save-group="maintenance">حفظ الصيانة والإصدار</button>
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label class="toggle-row is-danger" for="maintenanceMode" id="row-maintenanceMode">
+          <div class="toggle-info">
+            <div class="toggle-title">وضع الصيانة <span class="toggle-state" id="st-maintenanceMode">متوقف</span></div>
+            <div class="toggle-desc">يغلق التطبيق مؤقتًا أمام المستخدمين ويعرض رسالة الصيانة أدناه.</div>
+          </div>
+          <span class="switch-ui"><input type="checkbox" id="maintenanceMode"><span class="switch-track"></span></span>
+        </label>
+        <div class="field">
+          <label for="maintenanceMessage">رسالة الصيانة</label>
+          <input id="maintenanceMessage" placeholder="نعمل على تحسين جيب الطالب، نعود إليكم قريبًا…">
+          <div class="field-hint">تظهر للطلاب أثناء تفعيل وضع الصيانة.</div>
+        </div>
+      </div>
+      <div>
+        <label class="toggle-row is-amber" for="forceUpdate" id="row-forceUpdate">
+          <div class="toggle-info">
+            <div class="toggle-title">تحديث إجباري <span class="toggle-state" id="st-forceUpdate">متوقف</span></div>
+            <div class="toggle-desc">يمنع تشغيل التطبيق لمن هم دون أدنى إصدار مدعوم.</div>
+          </div>
+          <span class="switch-ui"><input type="checkbox" id="forceUpdate"><span class="switch-track"></span></span>
+        </label>
+        <div class="field">
+          <label for="minVersionCode">أدنى إصدار مدعوم (versionCode)</label>
+          <input id="minVersionCode" type="number" min="1" step="1" value="1" class="num">
+          <div class="field-hint">رقم صحيح موجب يطابق <code>versionCode</code> في المتجر.</div>
+          <div class="field-err" id="err-minVersionCode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- (e) Quick points grant -->
+  <div class="card edit-users" id="sec-grant">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
+        <div>
+          <h2>منح نقاط سريع</h2>
+          <p>أضف نقاطًا مباشرة لأي مستخدم مسجل أو ضيف عبر البريد الإلكتروني أو معرّف الحساب.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="first" for="grantUser">المستخدم (بريد أو معرّف)</label>
+        <input id="grantUser" placeholder="user@example.com أو guest-xxxx">
+        <div class="grant-hint" id="grantHint"></div>
+      </div>
+      <div class="field">
+        <label class="first" for="grantPoints">عدد النقاط</label>
+        <input id="grantPoints" type="number" min="1" step="1" value="50" class="num">
+        <div class="field-err" id="err-grantPoints"></div>
+      </div>
+      <div class="field">
+        <label class="first" for="grantReason">السبب (اختياري)</label>
+        <input id="grantReason" placeholder="هدية / تعويض / مشاركة">
+      </div>
+    </div>
+    <div class="btn-group" style="margin-top:16px">
+      <button id="grant" type="button">منح النقاط</button>
+      <span id="grantMsg" class="save-feedback"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Save Bar -->
+  <div class="sticky-save edit-config" id="controlSaveBar">
+    <div class="save-status">
+      <span id="dirtyBadge" class="clean-indicator">
+        <svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>كل الإعدادات محفوظة</span>
+      </span>
+      <span id="saveMsg" class="save-feedback"></span>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="ghost small hidden" id="resetConfigBtn">تراجع</button>
+      <button type="button" id="save">حفظ كل الإعدادات</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NOTIFICATIONS ==================== -->
 <section class="page" id="page-notifications">
   <div class="card">
-    <h2>الإشعارات</h2><p class="desc">اكتب إشعارًا وحدد جمهوره وموعد إرساله. يُحفظ في قائمة الانتظار، ووسيط الإرسال يعالجها ويرسلها عبر Firebase Cloud Messaging إلى أجهزة المستخدمين.</p>
-    <div class="edit-notify">
-      <label>عنوان الإشعار</label><input id="notifTitle" placeholder="مثال: ميزة جديدة في آشي">
-      <label>نص الإشعار</label><textarea id="notifBody" placeholder="اكتب نص الإشعار كما سيصل للطالب…"></textarea>
-      <div class="row">
-        <div><label>الجمهور</label><select id="notifTarget"><option value="all">كل المستخدمين</option><option value="guests">الضيوف فقط</option><option value="registered">المسجلون فقط</option><option value="user">مستخدم محدد</option></select></div>
-        <div id="notifUserWrap" class="hidden"><label>معرّف المستخدم</label><input id="notifUserId" placeholder="guest-xxxx أو معرّف الحساب"></div>
-        <div><label>موعد الإرسال (اتركه فارغًا للإرسال الفوري)</label><input id="notifSchedule" type="datetime-local"></div>
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <div>
+          <h2>إرسال وجدولة الإشعارات</h2>
+          <p>اكتب الإشعار، اختر الجمهور، وتحقق من المعاينة الحية على الهاتف قبل إضافته لقائمة الانتظار.</p>
+        </div>
       </div>
-      <div style="margin-top:20px"><button id="sendNotif">جدولة الإشعار</button> <span id="notifMsg" class="sub"></span></div>
     </div>
-    <h3>سجل الإشعارات</h3>
-    <div id="notifWrap"><div class="empty">لا إشعارات بعد. أول إشعار تجدوله سيظهر هنا بحالته: في الانتظار، أُرسل، أو فشل.</div></div>
+
+    <div class="info-banner">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div>
+        <b>آلية الإرسال عبر وسيط الإشعارات (Relay):</b> عند الضغط على «إرسال/جدولة»، يُحفظ الإشعار في مجموعة <code>notifications</code> بحالة <span class="badge gold">في الانتظار</span>، ويقوم وسيط الإرسال بمعالجة الصف وإرساله عبر Firebase Cloud Messaging في موعده. يمكنك إلغاء أي إشعار ما دام في الانتظار.
+      </div>
+    </div>
+
+    <div class="edit-notify row-compose">
+      <div>
+        <div class="field">
+          <label class="first" for="notifTitle">عنوان الإشعار <span class="counter" id="cntNotifTitle">0 / 65</span></label>
+          <input id="notifTitle" placeholder="مثال: ميزة جديدة في آشي">
+          <div class="field-err" id="err-notifTitle"></div>
+        </div>
+        <div class="field">
+          <label for="notifBody">نص الإشعار <span class="counter" id="cntNotifBody">0 / 180</span></label>
+          <textarea id="notifBody" placeholder="اكتب نص الإشعار كما سيصل على شاشة الطالب…"></textarea>
+          <div class="field-err" id="err-notifBody"></div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="notifTarget">الجمهور المستهدف</label>
+            <select id="notifTarget">
+              <option value="all">كل المستخدمين</option>
+              <option value="guests">الضيوف فقط</option>
+              <option value="registered">المسجلون فقط</option>
+              <option value="user">مستخدم محدد</option>
+            </select>
+          </div>
+          <div id="notifUserWrap" class="field hidden">
+            <label for="notifUserId">معرّف المستخدم أو البريد</label>
+            <input id="notifUserId" placeholder="guest-xxxx أو معرّف الحساب">
+            <div class="field-err" id="err-notifUserId"></div>
+          </div>
+        </div>
+        <div class="audience-pill" id="notifAudienceEst">الجمهور التقديري: <b>—</b></div>
+
+        <div class="field">
+          <label>وقت الإرسال</label>
+          <div class="segmented" role="tablist" aria-label="اختيار وقت الإرسال">
+            <button type="button" id="notifModeNow" class="active" role="tab" aria-selected="true">إرسال فوري</button>
+            <button type="button" id="notifModeSchedule" role="tab" aria-selected="false">جدولة لوقت لاحق</button>
+          </div>
+        </div>
+        <div class="field hidden" id="notifScheduleWrap">
+          <label for="notifSchedule">موعد الإرسال المجدول (توقيت محلي)</label>
+          <input id="notifSchedule" type="datetime-local">
+          <div class="field-err" id="err-notifSchedule"></div>
+        </div>
+
+        <div class="btn-group" style="margin-top:20px">
+          <button type="button" id="sendNotif">إرسال الإشعار الآن</button>
+          <button type="button" class="ghost small" id="clearNotifBtn">مسح الحقول</button>
+          <span id="notifMsg" class="save-feedback"></span>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div style="text-align:center;margin-bottom:10px">
+          <span class="sub" style="font-weight:700">معاينة الإشعار على الهاتف</span>
+        </div>
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="phone-topbar"><span>9:41</span><span>شاشة القفل</span></div>
+          <div class="push-card">
+            <div class="push-head">
+              <span class="push-app"><span class="push-app-ico">✦</span> جيب الطالب</span>
+              <span id="prevNotifTime">الآن</span>
+            </div>
+            <div class="push-title" id="prevNotifTitle">عنوان الإشعار</div>
+            <div class="push-body" id="prevNotifBody">نص الإشعار يظهر هنا كما سيصل لجهاز الطالب…</div>
+          </div>
+          <div style="text-align:center;margin-top:14px">
+            <span class="badge" id="prevNotifTarget">كل المستخدمين</span>
+          </div>
+          <div class="phone-home-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <h2>سجل الإشعارات</h2>
+          <p>آخر 30 إشعارًا مع حالة المعالجة وإمكانية الإلغاء أو إعادة الإرسال.</p>
+        </div>
+      </div>
+      <div class="sec-actions" id="notifSummaryPills"></div>
+    </div>
+    <div id="notifWrap"><div class="empty"><strong>لا إشعارات بعد</strong>اكتب أول إشعار في الأعلى واضغط إرسال ليظهر هنا مع حالته (في الانتظار / أُرسل / فشل / أُلغي).</div></div>
   </div>
 </section>
 
+<!-- ==================== ROLES ==================== -->
 <section class="page" id="page-roles">
   <div class="card">
-    <h2>الصلاحيات</h2>
-    <p class="desc"><b>المالك:</b> كل شيء. <b>مدير:</b> تحكم ومستخدمون. <b>محرر:</b> إعدادات وإعلانات فقط. <b>مشاهد / مستثمر:</b> عرض المؤشرات فقط دون أي تعديل، ومناسب لإطلاع المستثمر.</p>
-    <div id="rolesWrap"><div class="empty">جارٍ التحميل…</div></div>
-    <div class="edit-roles">
-      <h3>إضافة صلاحية</h3>
-      <div class="row">
-        <div><label>البريد الإلكتروني</label><input id="roleEmail" placeholder="person@example.com"></div>
-        <div><label>الدور</label><select id="roleSelect"><option value="admin">مدير</option><option value="editor">محرر</option><option value="viewer">مشاهد</option><option value="investor">مستثمر (عرض فقط)</option></select></div>
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div>
+          <h2>الصلاحيات</h2>
+          <p><b>المالك:</b> كل شيء. <b>مدير:</b> تحكم ومستخدمون. <b>محرر:</b> إعدادات وإعلانات فقط. <b>مشاهد / مستثمر:</b> عرض المؤشرات فقط دون تعديل.</p>
+        </div>
       </div>
-      <div style="margin-top:16px"><button id="addRole">إضافة الصلاحية</button></div>
+    </div>
+    <div id="rolesWrap"><div class="empty">جارٍ التحميل…</div></div>
+    <div class="edit-roles" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft)">
+      <h3 style="margin-top:0">إضافة صلاحية جديدة</h3>
+      <div class="row">
+        <div class="field"><label class="first" for="roleEmail">البريد الإلكتروني</label><input id="roleEmail" placeholder="person@example.com"></div>
+        <div class="field"><label class="first" for="roleSelect">الدور</label><select id="roleSelect"><option value="admin">مدير</option><option value="editor">محرر</option><option value="viewer">مشاهد</option><option value="investor">مستثمر (عرض فقط)</option></select></div>
+      </div>
+      <div style="margin-top:14px"><button id="addRole">إضافة الصلاحية</button></div>
     </div>
   </div>
 </section>
 
+<!-- ==================== LOG ==================== -->
 <section class="page" id="page-log">
-  <div class="card"><h2>سجل النشاط</h2><p class="desc">كل عملية إدارية: حفظ إعدادات، منح نقاط، تغيير صلاحية، إيقاف مستخدم.</p><div id="logWrap"><div class="empty">لا نشاط مسجل بعد.</div></div></div>
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-title">
+        <div class="sec-icon teal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></div>
+        <div>
+          <h2>سجل النشاط الإداري</h2>
+          <p>توثيق آخر 30 عملية: حفظ إعدادات، نشر أو إيقاف إعلان، منح نقاط، إشعارات، صلاحيات وإيقاف مستخدمين.</p>
+        </div>
+      </div>
+    </div>
+    <div id="logWrap"><div class="empty"><strong>لا نشاط مسجل بعد</strong>أي تغيير تقوم به من لوحة التحكم سيُوثّق هنا تلقائيًا مع اسم المستخدم والوقت.</div></div>
+  </div>
 </section>
 </main>
 </div>
-<div id="toast"></div>
+
+<div id="toast" role="status" aria-live="polite"><span class="toast-ico" id="toastIco"></span><span id="toastText"></span></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -207,82 +1312,616 @@ const firebaseConfig = {"apiKey": "AIzaSyBMNB2Ps5SXH5mkjg4Q6-KFf_7j44q49n0", "au
 const OWNER = "ashrf200005@gmail.com";
 const ROLE_AR = {owner:"المالك",admin:"مدير",editor:"محرر",viewer:"مشاهد",investor:"مستثمر"};
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app, 'ai-studio-android-jeebak-0c6f4ecb-588e-4e32-af94-21411b19beb6');
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3400); };
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+const TOAST_ICONS = { info:"ℹ", success:"✓", error:"✕", warning:"⚠" };
+const toast = (m, type = "info") => {
+  const t = $("toast");
+  t.className = "show " + type;
+  $("toastIco").textContent = TOAST_ICONS[type] || "ℹ";
+  $("toastText").textContent = m;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), type === "error" ? 4600 : 3400);
+};
+$("toast").addEventListener("click", () => $("toast").classList.remove("show"));
+
+/* ---------- State ---------- */
 let myRole = null, users = [], investorShare = false;
+let notifRows = [], roleRows = [], logRows = [];
+let savedConfigSnapshot = null;
+let notifScheduleMode = false;
+
 const canConfig = () => ["owner","admin","editor"].includes(myRole);
 const canUsers = () => ["owner","admin"].includes(myRole);
 const canRoles = () => myRole === "owner";
 const readOnly = () => ["viewer","investor"].includes(myRole) || investorShare;
 
-$("theme").onclick = () => { document.body.classList.toggle("light"); $("theme").textContent = document.body.classList.contains("light") ? "☾ الوضع الداكن" : "☀ الوضع الفاتح"; drawChart(window._days||[]); };
-document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); $("page-"+b.dataset.page).classList.add("active");
-});
-$("signin").onclick = async () => { try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch(e){ $("loginErr").textContent = "تعذر تسجيل الدخول: " + e.message; } };
+/* ---------- Helpers ---------- */
+function fmtDate(v){
+  if (!v) return "—";
+  const d = v.toDate ? v.toDate() : (typeof v === "string" ? parseLocalDt(v) || new Date(v) : new Date(v));
+  return isNaN(d) ? "—" : d.toLocaleDateString("ar") + " " + d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"});
+}
+function fmtNowTime(){
+  return new Date().toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+}
+function toLocalDatetimeInput(d = new Date()){
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function parseLocalDt(str){
+  if (!str) return null;
+  const m = String(str).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (m) return new Date(Number(m[1]), Number(m[2])-1, Number(m[3]), Number(m[4]), Number(m[5]));
+  const d = new Date(str);
+  return isNaN(d) ? null : d;
+}
+function setFieldErr(id, msg){
+  const el = $(id), er = $("err-" + id);
+  if (el) el.classList.toggle("invalid", !!msg);
+  if (er) { er.textContent = msg || ""; er.classList.toggle("show", !!msg); }
+}
+function clearFieldErrs(ids){
+  ids.forEach(id => setFieldErr(id, ""));
+}
+function setFeedback(elId, html, cls = ""){
+  const el = $(elId);
+  if (!el) return;
+  el.className = "save-feedback" + (cls ? " " + cls : "");
+  el.innerHTML = html;
+}
+function updateLastUpdated(){
+  $("lastUpdatedTime").textContent = fmtNowTime();
+  $("lastUpdated").classList.remove("hidden");
+}
+function userName(u){ return u.displayName || u.name || (u.isGuest ? "ضيف " + String(u.id).slice(0,6) : "مستخدم"); }
+
+/* ---------- Navigation ---------- */
+function goToPage(page, scrollTargetId){
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x.dataset.page === page));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
+  if (scrollTargetId) {
+    setTimeout(() => {
+      const target = $(scrollTargetId);
+      if (target) target.scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 60);
+  } else {
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => goToPage(b.dataset.page));
+$("qaAnnouncement").onclick = () => { goToPage("control", "sec-announcement"); setTimeout(() => $("announcementTitle").focus(), 220); };
+$("qaNotification").onclick = () => { goToPage("notifications"); setTimeout(() => $("notifTitle").focus(), 140); };
+$("qaControl").onclick = () => goToPage("control");
+$("ovAnnGo").onclick = () => goToPage("control", "sec-announcement");
+$("ovMaintGo").onclick = () => goToPage("control", "sec-maintenance");
+$("ovNotifGo").onclick = () => goToPage("notifications");
+
+/* ---------- Theme ---------- */
+$("theme").onclick = () => {
+  document.body.classList.toggle("light");
+  $("theme").textContent = document.body.classList.contains("light") ? "☾ الوضع الداكن" : "☀ الوضع الفاتح";
+  drawChart(window._days || []);
+};
+
+/* ---------- Auth & Gates ---------- */
+$("signin").onclick = async () => {
+  $("loginErr").textContent = "";
+  try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+  catch(e){ $("loginErr").textContent = "تعذر تسجيل الدخول: " + e.message; }
+};
 $("signout").onclick = () => signOut(auth);
-$("investorToggle").onclick = () => { investorShare = !investorShare; $("investorToggle").textContent = investorShare ? "إيقاف وضع المستثمر" : "وضع مشاركة المستثمر"; applyGates(); renderUsers(); toast(investorShare ? "وضع المستثمر: إخفاء البريد وكل أدوات التعديل" : "عاد الوضع الكامل"); };
+$("investorToggle").onclick = () => {
+  investorShare = !investorShare;
+  $("investorToggle").textContent = investorShare ? "إيقاف وضع المستثمر" : "وضع مشاركة المستثمر";
+  applyGates();
+  renderUsers();
+  renderNotifications();
+  renderRoles();
+  renderLog();
+  toast(investorShare ? "وضع المستثمر: إخفاء البريد وكل أدوات التعديل" : "عاد الوضع الكامل", "info");
+};
 
 onAuthStateChanged(auth, async user => {
-  if (!user) { $("login").classList.remove("hidden"); $("app").classList.add("hidden"); $("signout").classList.add("hidden"); $("roleBadge").classList.add("hidden"); $("investorToggle").classList.add("hidden"); $("who").textContent=""; myRole=null; return; }
+  if (!user) {
+    $("login").classList.remove("hidden");
+    $("app").classList.add("hidden");
+    $("signout").classList.add("hidden");
+    $("roleBadge").classList.add("hidden");
+    $("investorToggle").classList.add("hidden");
+    $("refreshBtn").classList.add("hidden");
+    $("lastUpdated").classList.add("hidden");
+    $("who").textContent = "";
+    myRole = null;
+    return;
+  }
   if (user.email === OWNER) myRole = "owner";
   else {
-    try { const s = await getDoc(doc(db,"admins",user.email)); myRole = s.exists() ? (s.data().role || "viewer") : null; } catch(e){ myRole = null; }
+    try { const s = await getDoc(doc(db,"admins",user.email)); myRole = s.exists() ? (s.data().role || "viewer") : null; }
+    catch(e){ myRole = null; }
   }
-  if (!myRole) { $("loginErr").textContent = "هذا الحساب غير مصرّح له بالدخول. اطلب من المالك إضافتك في الصلاحيات."; await signOut(auth); return; }
-  $("login").classList.add("hidden"); $("app").classList.remove("hidden"); $("signout").classList.remove("hidden");
+  if (!myRole) {
+    $("loginErr").textContent = "هذا الحساب غير مصرّح له بالدخول. اطلب من المالك إضافتك في الصلاحيات.";
+    await signOut(auth);
+    return;
+  }
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("signout").classList.remove("hidden");
+  $("refreshBtn").classList.remove("hidden");
   $("who").textContent = user.email;
-  $("roleBadge").textContent = ROLE_AR[myRole] + (readOnly() && myRole!=="owner" ? " — عرض فقط" : "");
+  $("roleBadge").textContent = ROLE_AR[myRole] + (readOnly() && myRole !== "owner" ? " — عرض فقط" : "");
   $("roleBadge").classList.remove("hidden");
   if (["owner","admin"].includes(myRole)) $("investorToggle").classList.remove("hidden");
   applyGates();
-  loadConfig(); loadUsers(); loadNotifications(); loadStats(); loadRoles(); loadLog(); loadCrashes();
+  await refreshAll(false);
 });
 
-function applyGates(){
-  document.querySelectorAll(".edit-config").forEach(e=>e.classList.toggle("hidden", !canConfig() || investorShare));
-  document.querySelectorAll(".edit-users").forEach(e=>e.classList.toggle("hidden", !canUsers() || investorShare));
-  document.querySelectorAll(".edit-notify").forEach(e=>e.classList.toggle("hidden", !canConfig() || investorShare));
-  document.querySelectorAll(".edit-roles").forEach(e=>e.classList.toggle("hidden", !canRoles() || investorShare));
-  $("readonlyNote").classList.toggle("hidden", !readOnly());
-  document.querySelectorAll("#page-control input,#page-control textarea,#page-control select").forEach(e=>e.disabled = !canConfig() || investorShare);
+async function refreshAll(showToast = true){
+  const btn = $("refreshBtn"), ico = $("refreshIcon");
+  btn.disabled = true;
+  ico.classList.add("spin");
+  try {
+    await Promise.allSettled([loadConfig(), loadUsers(), loadNotifications(), loadStats(), loadRoles(), loadLog(), loadCrashes()]);
+    updateLastUpdated();
+    if (showToast) toast("تم تحديث كل البيانات", "success");
+  } finally {
+    btn.disabled = false;
+    ico.classList.remove("spin");
+  }
 }
+$("refreshBtn").onclick = () => refreshAll(true);
+
+function applyGates(){
+  const cfgOk = canConfig() && !investorShare;
+  const usrOk = canUsers() && !investorShare;
+  const roleOk = canRoles() && !investorShare;
+  document.querySelectorAll(".edit-config").forEach(e => e.classList.toggle("hidden", !cfgOk));
+  document.querySelectorAll(".edit-users").forEach(e => e.classList.toggle("hidden", !usrOk));
+  document.querySelectorAll(".edit-notify").forEach(e => e.classList.toggle("hidden", !cfgOk));
+  document.querySelectorAll(".edit-roles").forEach(e => e.classList.toggle("hidden", !roleOk));
+  $("readonlyNote").classList.toggle("hidden", !readOnly());
+  document.querySelectorAll("#page-control input,#page-control textarea,#page-control select").forEach(e => e.disabled = !cfgOk);
+  document.querySelectorAll("#sec-grant input").forEach(e => e.disabled = !usrOk);
+  $("grant").disabled = !usrOk;
+  updateDirtyUI();
+}
+
 async function log(action, details){
-  try { await addDoc(collection(db,"admin_log"), { action, details, by: auth.currentUser.email, role: myRole, createdAt: serverTimestamp() }); } catch(e){}
+  try {
+    await addDoc(collection(db,"admin_log"), { action, details, by: auth.currentUser.email, role: myRole, createdAt: serverTimestamp() });
+  } catch(e){}
 }
 
 /* ---------- Config ---------- */
-const CFG_FIELDS = ["ashiDailyLimit","guestDailyLimit","defaultPoints","minVersionCode","ashiDailyBudgetUsd","ashiCostPerMessageUsd","announcementTitle","announcement","maintenanceMessage","announcementStart","announcementEnd"];
+const CFG_NUM_FIELDS = ["ashiDailyLimit","guestDailyLimit","defaultPoints","minVersionCode","ashiDailyBudgetUsd","ashiCostPerMessageUsd"];
+const CFG_STR_FIELDS = ["announcementTitle","announcement","maintenanceMessage","announcementStart","announcementEnd"];
+const CFG_FIELDS = [...CFG_NUM_FIELDS, ...CFG_STR_FIELDS];
 const CFG_CHECKS = ["ashiEnabled","syncEnabled","pointsEnabled","introEnabled","forceUpdate","maintenanceMode","announcementActive"];
+
+const CFG_GROUPS = {
+  limits: {
+    fields: ["ashiDailyLimit","guestDailyLimit","defaultPoints","ashiDailyBudgetUsd","ashiCostPerMessageUsd"],
+    checks: [],
+    msgId: "msgLimits",
+    cardId: "sec-limits",
+    logLabel: "حفظ حدود آشي والتكلفة"
+  },
+  features: {
+    fields: [],
+    checks: ["ashiEnabled","syncEnabled","pointsEnabled","introEnabled"],
+    msgId: "msgFeatures",
+    cardId: "sec-features",
+    logLabel: "حفظ حالة المزايا"
+  },
+  announcement: {
+    fields: ["announcementTitle","announcement","announcementStart","announcementEnd"],
+    checks: ["announcementActive"],
+    msgId: "msgAnnouncement",
+    cardId: "sec-announcement",
+    logLabel: "حفظ إعدادات الإعلان"
+  },
+  maintenance: {
+    fields: ["maintenanceMessage","minVersionCode"],
+    checks: ["maintenanceMode","forceUpdate"],
+    msgId: "msgMaintenance",
+    cardId: "sec-maintenance",
+    logLabel: "حفظ الصيانة والتحديث"
+  }
+};
+
+function readConfigState(){
+  const s = {};
+  CFG_FIELDS.forEach(f => s[f] = $(f).value.trim());
+  CFG_CHECKS.forEach(f => s[f] = $(f).checked);
+  return s;
+}
+function applyConfigState(s){
+  CFG_FIELDS.forEach(f => { if (s[f] !== undefined) $(f).value = s[f]; });
+  CFG_CHECKS.forEach(f => { if (s[f] !== undefined) $(f).checked = !!s[f]; });
+  clearFieldErrs([...CFG_NUM_FIELDS, "announcementTitle", "announcement", "announcementStart", "announcementEnd"]);
+  syncSwitchStates();
+  refreshCards();
+  updateBudgetCalc();
+  preview();
+  updateDirtyUI();
+}
+function getDirtyKeys(){
+  if (!savedConfigSnapshot) return [];
+  const cur = readConfigState();
+  return [...CFG_FIELDS, ...CFG_CHECKS].filter(k => String(cur[k]) !== String(savedConfigSnapshot[k]));
+}
+function updateDirtyUI(){
+  const dirtyKeys = canConfig() && !investorShare ? getDirtyKeys() : [];
+  const isDirty = dirtyKeys.length > 0;
+  $("controlSaveBar").classList.toggle("dirty", isDirty);
+  $("navControlBtn").classList.toggle("has-dirty", isDirty);
+  $("controlDirtyTop").classList.toggle("hidden", !isDirty);
+  $("resetConfigBtn").classList.toggle("hidden", !isDirty);
+
+  const badge = $("dirtyBadge");
+  if (isDirty) {
+    badge.className = "dirty-indicator";
+    badge.innerHTML = `<span class="dot pulse"></span><span>تغييرات غير محفوظة (${dirtyKeys.length})</span>`;
+  } else {
+    badge.className = "clean-indicator";
+    badge.innerHTML = `<svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>كل الإعدادات محفوظة</span>`;
+  }
+
+  Object.values(CFG_GROUPS).forEach(g => {
+    const keys = [...g.fields, ...g.checks];
+    const has = dirtyKeys.some(k => keys.includes(k));
+    $(g.cardId).classList.toggle("dirty-card", has);
+  });
+}
+
+function syncSwitchStates(){
+  const meta = {
+    ashiEnabled: ["مفعّل", "متوقف", "on"],
+    syncEnabled: ["مفعّل", "متوقف", "on"],
+    pointsEnabled: ["مفعّل", "متوقف", "on"],
+    introEnabled: ["مفعّل", "متوقف", "on"],
+    announcementActive: ["مفعّل", "متوقف", "amber"],
+    maintenanceMode: ["مفعّل — مغلق", "متوقف", "danger"],
+    forceUpdate: ["مفعّل", "متوقف", "amber"]
+  };
+  CFG_CHECKS.forEach(id => {
+    const on = $(id).checked;
+    const [onTxt, offTxt, tone] = meta[id];
+    const st = $("st-" + id), row = $("row-" + id);
+    if (st) { st.textContent = on ? onTxt : offTxt; st.className = "toggle-state" + (on ? " " + tone : ""); }
+    if (row) row.classList.toggle("is-on", on);
+  });
+  $("sec-maintenance").classList.toggle("warn-border", $("maintenanceMode").checked);
+  $("ovMaintCard").classList.toggle("warn-border", $("maintenanceMode").checked);
+}
+
+function updateBudgetCalc(){
+  const budget = Number($("ashiDailyBudgetUsd").value);
+  const cost = Number($("ashiCostPerMessageUsd").value);
+  const reg = Number($("ashiDailyLimit").value);
+  const guest = Number($("guestDailyLimit").value);
+  const estEl = $("estMaxMsgs"), ratioEl = $("estRatio");
+  if (!isFinite(budget) || !isFinite(cost) || budget < 0 || cost <= 0) {
+    estEl.textContent = cost === 0 && budget >= 0 ? "غير محدود" : "—";
+  } else {
+    estEl.textContent = Math.floor(budget / cost).toLocaleString("en");
+  }
+  if (isFinite(reg) && isFinite(guest) && guest > 0) {
+    ratioEl.textContent = `حد المسجل يعادل ${(reg / guest).toFixed(1)}× حد الضيف`;
+  } else if (isFinite(reg) && guest === 0) {
+    ratioEl.textContent = "الضيوف بدون رصيد آشي يومي";
+  } else {
+    ratioEl.textContent = "";
+  }
+}
+
+function getAnnouncementStatus(){
+  const active = $("announcementActive").checked;
+  const start = parseLocalDt($("announcementStart").value);
+  const end = parseLocalDt($("announcementEnd").value);
+  const now = new Date();
+  if (!active) return { key:"off", label:"متوقف", cls:"muted", desc:"الإعلان غير مفعّل حاليًا ولن يظهر للمستخدمين." };
+  if (start && end && end <= start) return { key:"invalid", label:"تواريخ غير صالحة", cls:"red", desc:"وقت الانتهاء يجب أن يكون بعد وقت البدء." };
+  if (end && now > end) return { key:"expired", label:"منتهي", cls:"red", desc:"انتهت مدة العرض المحددة ولن يظهر للطلاب." };
+  if (start && now < start) return { key:"scheduled", label:"مجدول", cls:"gold", desc:"سيبدأ الظهور تلقائيًا في: " + fmtDate($("announcementStart").value) };
+  return { key:"active", label:"نشط الآن", cls:"green", desc: end ? "يظهر حاليًا للطلاب حتى " + fmtDate($("announcementEnd").value) : "يظهر حاليًا داخل التطبيق بدون تاريخ انتهاء." };
+}
+
+function preview(){
+  const title = $("announcementTitle").value.trim();
+  const body = $("announcement").value.trim();
+  $("prevTitle").textContent = title || "عنوان الإعلان";
+  $("prevBody").textContent = body || "نص الإعلان يظهر هنا.";
+
+  updateCounter("cntAnnTitle", $("announcementTitle").value.length, 60);
+  updateCounter("cntAnnBody", $("announcement").value.length, 280);
+
+  const st = getAnnouncementStatus();
+  const badgeHtml = `<span class="dot ${st.key === "active" ? "pulse" : ""}"></span>${st.label}`;
+  ["annStatusBadge", "prevAnnBadge", "ovAnnBadge"].forEach(id => {
+    const el = $(id);
+    if (el) { el.className = "badge " + st.cls; el.innerHTML = badgeHtml; }
+  });
+  $("annStatusDesc").textContent = st.desc;
+  $("prevAnnCard").classList.toggle("dim", st.key !== "active");
+  $("prevAnnMeta").textContent = "الحالة: " + st.label + (st.key === "scheduled" && $("announcementStart").value ? " · " + fmtDate($("announcementStart").value) : "");
+
+  // Overview announcement summary
+  $("ovAnnBody").textContent = title ? title + (body ? " — " + body.slice(0, 70) + (body.length > 70 ? "…" : "") : "") : (body ? body.slice(0, 80) : "لا يوجد عنوان أو نص إعلان بعد.");
+  if ($("announcementStart").value || $("announcementEnd").value) {
+    $("ovAnnTime").textContent = ($("announcementStart").value ? "من " + fmtDate($("announcementStart").value) : "من الآن") + ($("announcementEnd").value ? " إلى " + fmtDate($("announcementEnd").value) : "");
+  } else {
+    $("ovAnnTime").textContent = st.key === "active" ? "مفتوح بدون تاريخ انتهاء" : "بدون جدول زمني";
+  }
+
+  // Deactivate button state
+  $("deactivateAnnBtn").disabled = !canConfig() || investorShare || !$("announcementActive").checked;
+}
+
+function updateCounter(id, len, rec){
+  const el = $(id);
+  if (!el) return;
+  el.textContent = `${len} / ${rec}`;
+  el.className = "counter" + (len > rec ? " over" : len > Math.floor(rec * 0.85) ? " warn" : "");
+}
+
+function refreshCards(){
+  const maint = $("maintenanceMode").checked;
+  const ashiOn = $("ashiEnabled").checked;
+  const force = $("forceUpdate").checked;
+  const minVer = $("minVersionCode").value || "1";
+
+  $("kState").textContent = maint ? "صيانة" : (ashiOn ? "يعمل" : "آشي متوقف");
+  $("kState").style.color = maint ? "var(--red)" : (ashiOn ? "var(--green)" : "var(--amber)");
+  $("sBudget").textContent = "السقف اليومي: $" + ($("ashiDailyBudgetUsd").value || 0);
+
+  // Overview maintenance card
+  const mb = $("ovMaintBadge");
+  if (maint) {
+    mb.className = "badge red";
+    mb.innerHTML = `<span class="dot pulse"></span>وضع الصيانة مفعّل`;
+    $("ovMaintBody").textContent = $("maintenanceMessage").value.trim() || "التطبيق مغلق مؤقتًا للصيانة.";
+  } else if (force) {
+    mb.className = "badge amber";
+    mb.textContent = "تحديث إجباري نشط";
+    $("ovMaintBody").textContent = `التطبيق يعمل، والإصدارات أقل من ${minVer} مطالَبة بالتحديث.`;
+  } else {
+    mb.className = "badge green";
+    mb.textContent = "يعمل طبيعيًا";
+    $("ovMaintBody").textContent = "التطبيق متاح لجميع المستخدمين دون عوائق.";
+  }
+  $("ovMinVer").textContent = `أدنى إصدار: vCode ${minVer}`;
+}
+
 async function loadConfig(){
   try {
     const snap = await getDoc(doc(db,"app_config","main"));
-    if (snap.exists()) { const c = snap.data();
+    if (snap.exists()) {
+      const c = snap.data();
       CFG_FIELDS.forEach(f => { if (c[f] !== undefined) $(f).value = c[f]; });
-      CFG_CHECKS.forEach(f => { $(f).checked = f==="maintenanceMode"||f==="forceUpdate"||f==="announcementActive" ? !!c[f] : c[f] !== false; });
+      CFG_CHECKS.forEach(f => {
+        $(f).checked = (f === "maintenanceMode" || f === "forceUpdate" || f === "announcementActive") ? !!c[f] : c[f] !== false;
+      });
     }
-  } catch(e){ toast("تعذر قراءة الإعدادات — تحقق من قواعد Firestore"); }
-  refreshCards(); preview();
+    savedConfigSnapshot = readConfigState();
+  } catch(e){
+    toast("تعذر قراءة الإعدادات — تحقق من قواعد Firestore", "error");
+    if (!savedConfigSnapshot) savedConfigSnapshot = readConfigState();
+  }
+  syncSwitchStates();
+  refreshCards();
+  updateBudgetCalc();
+  preview();
+  updateDirtyUI();
 }
-function refreshCards(){
-  $("kState").textContent = $("maintenanceMode").checked ? "صيانة" : ($("ashiEnabled").checked ? "يعمل" : "آشي متوقف");
-  $("kState").style.color = $("maintenanceMode").checked ? "var(--red)" : "var(--green)";
-  $("sBudget").textContent = "السقف اليومي: $" + ($("ashiDailyBudgetUsd").value || 0);
+
+// Validation for a subset of config fields
+function validateConfigFields(fields){
+  clearFieldErrs(fields);
+  let firstInvalid = null;
+  const fail = (id, msg) => { setFieldErr(id, msg); if (!firstInvalid) firstInvalid = id; };
+
+  if (fields.includes("ashiDailyLimit")) {
+    const raw = $("ashiDailyLimit").value.trim(), v = Number(raw);
+    if (raw === "" || !Number.isInteger(v) || v < 0 || v > 500) fail("ashiDailyLimit", "أدخل رقمًا صحيحًا بين 0 و 500.");
+  }
+  if (fields.includes("guestDailyLimit")) {
+    const raw = $("guestDailyLimit").value.trim(), v = Number(raw);
+    if (raw === "" || !Number.isInteger(v) || v < 0 || v > 500) fail("guestDailyLimit", "أدخل رقمًا صحيحًا بين 0 و 500.");
+  }
+  if (fields.includes("defaultPoints")) {
+    const raw = $("defaultPoints").value.trim(), v = Number(raw);
+    if (raw === "" || !Number.isInteger(v) || v < 0) fail("defaultPoints", "أدخل رقمًا صحيحًا موجبًا أو صفر.");
+  }
+  if (fields.includes("minVersionCode")) {
+    const raw = $("minVersionCode").value.trim(), v = Number(raw);
+    if (raw === "" || !Number.isInteger(v) || v < 1) fail("minVersionCode", "أدنى إصدار يجب أن يكون رقمًا صحيحًا ≥ 1.");
+  }
+  if (fields.includes("ashiDailyBudgetUsd")) {
+    const raw = $("ashiDailyBudgetUsd").value.trim(), v = Number(raw);
+    if (raw === "" || !isFinite(v) || v < 0) fail("ashiDailyBudgetUsd", "أدخل قيمة مالية صالحة ≥ 0.");
+  }
+  if (fields.includes("ashiCostPerMessageUsd")) {
+    const raw = $("ashiCostPerMessageUsd").value.trim(), v = Number(raw);
+    if (raw === "" || !isFinite(v) || v < 0) fail("ashiCostPerMessageUsd", "أدخل تكلفة صالحة ≥ 0.");
+  }
+  if (fields.includes("announcementStart") || fields.includes("announcementEnd")) {
+    const s = parseLocalDt($("announcementStart").value);
+    const e = parseLocalDt($("announcementEnd").value);
+    if (s && e && e <= s) fail("announcementEnd", "وقت الانتهاء يجب أن يكون بعد وقت البداية.");
+  }
+  if (firstInvalid) { $(firstInvalid).focus(); return false; }
+  return true;
 }
-function preview(){ $("prevTitle").textContent = $("announcementTitle").value || "عنوان الإعلان"; $("prevBody").textContent = $("announcement").value || "نص الإعلان يظهر هنا."; }
-["announcementTitle","announcement"].forEach(id => $(id).addEventListener("input", preview));
-$("save").onclick = async () => {
-  if (!canConfig() || investorShare) return;
-  $("save").disabled = true;
+
+async function saveConfigSubset(fields, checks, msgId, btnEl, logAction, logDetail){
+  if (!canConfig() || investorShare) return false;
+  if (!validateConfigFields(fields)) {
+    setFeedback(msgId, "✕ راجع الحقول المميّزة بالأحمر", "err");
+    toast("يرجى تصحيح القيم غير الصالحة قبل الحفظ", "error");
+    return false;
+  }
+  const origHtml = btnEl ? btnEl.innerHTML : "";
+  if (btnEl) { btnEl.disabled = true; btnEl.innerHTML = `<span class="spin">⟳</span><span>جارٍ الحفظ…</span>`; }
+  setFeedback(msgId, `<span class="spin">⟳</span> جارٍ الحفظ…`, "");
+
   const data = { updatedAt: serverTimestamp(), updatedBy: auth.currentUser.email };
-  CFG_FIELDS.forEach(f => data[f] = ["announcementTitle","announcement","maintenanceMessage","announcementStart","announcementEnd"].includes(f) ? $(f).value.trim() : Number($(f).value));
-  CFG_CHECKS.forEach(f => data[f] = $(f).checked);
-  try { await setDoc(doc(db,"app_config","main"), data, { merge:true }); await log("حفظ إعدادات التطبيق", "حد المسجل " + data.ashiDailyLimit + " / الضيف " + data.guestDailyLimit);
-    refreshCards(); toast("حُفظت الإعدادات بنجاح"); $("saveMsg").textContent = "آخر حفظ: " + new Date().toLocaleTimeString("ar"); loadLog();
-  } catch(e){ toast("فشل الحفظ: " + e.message); }
-  $("save").disabled = false;
+  fields.forEach(f => {
+    data[f] = CFG_STR_FIELDS.includes(f) ? $(f).value.trim() : Number($(f).value);
+  });
+  checks.forEach(f => { data[f] = $(f).checked; });
+
+  try {
+    await setDoc(doc(db,"app_config","main"), data, { merge:true });
+    if (!savedConfigSnapshot) savedConfigSnapshot = readConfigState();
+    fields.forEach(f => savedConfigSnapshot[f] = $(f).value.trim());
+    checks.forEach(f => savedConfigSnapshot[f] = $(f).checked);
+
+    const t = fmtNowTime();
+    setFeedback(msgId, `✓ حُفظ (${t})`, "ok");
+    if (msgId !== "saveMsg") setFeedback("saveMsg", `آخر حفظ: ${t}`, "ok");
+    await log(logAction, logDetail(data));
+    syncSwitchStates();
+    refreshCards();
+    updateBudgetCalc();
+    preview();
+    updateDirtyUI();
+    toast("تم الحفظ بنجاح", "success");
+    loadLog();
+    return true;
+  } catch(e){
+    setFeedback(msgId, "✕ فشل الحفظ: " + esc(e.message), "err");
+    toast("فشل الحفظ: " + e.message, "error");
+    return false;
+  } finally {
+    if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = origHtml; }
+    preview(); // refresh deactivate button enabled state
+  }
+}
+
+// Live listeners for control inputs
+CFG_FIELDS.forEach(id => {
+  $(id).addEventListener("input", () => {
+    if (id === "announcementTitle" || id === "announcement" || id === "announcementStart" || id === "announcementEnd") preview();
+    if (["ashiDailyLimit","guestDailyLimit","ashiDailyBudgetUsd","ashiCostPerMessageUsd"].includes(id)) updateBudgetCalc();
+    if (["ashiDailyBudgetUsd","minVersionCode","maintenanceMessage"].includes(id)) refreshCards();
+    setFieldErr(id, "");
+    updateDirtyUI();
+  });
+});
+CFG_CHECKS.forEach(id => {
+  $(id).addEventListener("change", () => {
+    syncSwitchStates();
+    refreshCards();
+    preview();
+    updateDirtyUI();
+  });
+});
+
+// Save ALL
+$("save").onclick = () => saveConfigSubset(
+  CFG_FIELDS, CFG_CHECKS, "saveMsg", $("save"),
+  "حفظ إعدادات التطبيق",
+  d => `حد المسجل ${d.ashiDailyLimit} / الضيف ${d.guestDailyLimit}` + (d.maintenanceMode ? " · صيانة مفعّلة" : "")
+);
+
+// Per-section Save buttons
+document.querySelectorAll("[data-save-group]").forEach(btn => {
+  btn.onclick = () => {
+    const key = btn.dataset.saveGroup;
+    const g = CFG_GROUPS[key];
+    if (!g) return;
+    saveConfigSubset(
+      g.fields, g.checks, g.msgId, btn, g.logLabel,
+      d => {
+        if (key === "limits") return `مسجل ${d.ashiDailyLimit} / ضيف ${d.guestDailyLimit} / سقف $${d.ashiDailyBudgetUsd}`;
+        if (key === "features") return `آشي:${d.ashiEnabled?"✓":"✕"} مزامنة:${d.syncEnabled?"✓":"✕"} نقاط:${d.pointsEnabled?"✓":"✕"} تعريف:${d.introEnabled?"✓":"✕"}`;
+        if (key === "announcement") return `${d.announcementActive?"مفعّل":"متوقف"} — ${d.announcementTitle || "بدون عنوان"}`;
+        return `صيانة:${d.maintenanceMode?"مفعّلة":"متوقفة"} · تحديث إجباري:${d.forceUpdate?"نعم":"لا"} · vCode≥${d.minVersionCode}`;
+      }
+    );
+  };
+});
+
+// Discard unsaved changes
+$("resetConfigBtn").onclick = () => {
+  if (!savedConfigSnapshot) return;
+  applyConfigState(savedConfigSnapshot);
+  setFeedback("saveMsg", "تم التراجع عن التغييرات غير المحفوظة", "");
+  toast("تمت استعادة آخر إعدادات محفوظة", "info");
+};
+
+// Announcement date preset chips
+$("annStartNow").onclick = () => { $("announcementStart").value = toLocalDatetimeInput(); setFieldErr("announcementStart",""); setFieldErr("announcementEnd",""); preview(); updateDirtyUI(); };
+$("annEnd24h").onclick = () => {
+  const base = parseLocalDt($("announcementStart").value) || new Date();
+  if (!$("announcementStart").value) $("announcementStart").value = toLocalDatetimeInput(base);
+  $("announcementEnd").value = toLocalDatetimeInput(new Date(base.getTime() + 86400000));
+  setFieldErr("announcementEnd",""); preview(); updateDirtyUI();
+};
+$("annEnd7d").onclick = () => {
+  const base = parseLocalDt($("announcementStart").value) || new Date();
+  if (!$("announcementStart").value) $("announcementStart").value = toLocalDatetimeInput(base);
+  $("announcementEnd").value = toLocalDatetimeInput(new Date(base.getTime() + 7 * 86400000));
+  setFieldErr("announcementEnd",""); preview(); updateDirtyUI();
+};
+$("annClearDates").onclick = () => {
+  $("announcementStart").value = ""; $("announcementEnd").value = "";
+  setFieldErr("announcementStart",""); setFieldErr("announcementEnd",""); preview(); updateDirtyUI();
+};
+
+// Publish Announcement Now
+$("publishAnnBtn").onclick = async () => {
+  if (!canConfig() || investorShare) return;
+  clearFieldErrs(["announcementTitle","announcement","announcementStart","announcementEnd"]);
+  const title = $("announcementTitle").value.trim();
+  const body = $("announcement").value.trim();
+  let ok = true;
+  if (!title) { setFieldErr("announcementTitle", "أدخل عنوان الإعلان قبل النشر."); ok = false; }
+  if (!body) { setFieldErr("announcement", "أدخل نص الإعلان قبل النشر."); ok = false; }
+  const endDt = parseLocalDt($("announcementEnd").value);
+  if (endDt && endDt <= new Date()) {
+    setFieldErr("announcementEnd", "تاريخ الانتهاء في الماضي — عدّله أو امسحه قبل النشر.");
+    ok = false;
+  }
+  if (!ok) { toast("أكمل بيانات الإعلان قبل النشر", "error"); return; }
+
+  $("announcementActive").checked = true;
+  if (!$("announcementStart").value.trim()) {
+    $("announcementStart").value = toLocalDatetimeInput(new Date());
+  }
+  syncSwitchStates();
+  preview();
+  await saveConfigSubset(
+    CFG_GROUPS.announcement.fields,
+    CFG_GROUPS.announcement.checks,
+    "msgAnnouncement",
+    $("publishAnnBtn"),
+    "نشر إعلان فوري",
+    d => d.announcementTitle
+  );
+};
+
+// Deactivate Announcement
+$("deactivateAnnBtn").onclick = async () => {
+  if (!canConfig() || investorShare) return;
+  if (!confirm("إيقاف الإعلان الحالي وإخفاؤه من التطبيق فورًا؟")) return;
+  $("announcementActive").checked = false;
+  syncSwitchStates();
+  preview();
+  await saveConfigSubset(
+    CFG_GROUPS.announcement.fields,
+    CFG_GROUPS.announcement.checks,
+    "msgAnnouncement",
+    $("deactivateAnnBtn"),
+    "إيقاف إعلان",
+    d => d.announcementTitle || "بدون عنوان"
+  );
 };
 
 /* ---------- Users ---------- */
@@ -291,83 +1930,164 @@ async function loadUsers(){
     const snap = await getDocs(query(collection(db,"users"), limit(500)));
     users = snap.docs.map(d => ({ id:d.id, ...d.data() }));
   } catch(e){ users = []; }
-  renderUsers(); userStats();
+  renderUsers();
+  userStats();
+  updateNotifAudience();
+  updateGrantHint();
 }
-function userName(u){ return u.displayName || u.name || (u.isGuest ? "ضيف " + String(u.id).slice(0,6) : "مستخدم"); }
-function fmtDate(v){ if(!v) return "—"; const d = v.toDate ? v.toDate() : new Date(v); return isNaN(d) ? "—" : d.toLocaleDateString("ar") + " " + d.toLocaleTimeString("ar",{hour:"2-digit",minute:"2-digit"}); }
 function renderUsers(){
   const q = $("userSearch").value.trim().toLowerCase(), f = $("userFilter").value;
   const list = users.filter(u =>
     (f==="all" || (f==="guest" && u.isGuest) || (f==="registered" && !u.isGuest) || (f==="suspended" && u.suspended)) &&
     (!q || [userName(u), u.email, u.id].join(" ").toLowerCase().includes(q)));
-  if (!users.length) { $("usersWrap").innerHTML = `<div class="empty">لا مستخدمين بعد.<br>عند ربط التطبيق سيظهر هنا كل مستخدم تلقائيًا — المسجل باسمه وبريده، والضيف باسم ومعرّف مولّدين — مع نقاطه وحده اليومي واستهلاكه لآشي وآخر نشاطه.</div>`; return; }
-  if (!list.length) { $("usersWrap").innerHTML = `<div class="empty">لا نتائج مطابقة للبحث أو التصفية.</div>`; return; }
+  if (!users.length) {
+    $("usersWrap").innerHTML = `<div class="empty"><strong>لا مستخدمين بعد</strong>عند ربط التطبيق بـ Firestore سيظهر هنا كل مستخدم تلقائيًا — المسجل والضيف — مع نقاطه وحده اليومي واستهلاكه لآشي.</div>`;
+    return;
+  }
+  if (!list.length) {
+    $("usersWrap").innerHTML = `<div class="empty"><strong>لا نتائج مطابقة</strong>جرّب تغيير عبارة البحث أو اختيار «الكل» من قائمة النوع.</div>`;
+    return;
+  }
   let html = `<div class="tablewrap"><table><tr><th>الاسم</th><th>البريد / المعرّف</th><th>النوع</th><th>النقاط</th><th>حد آشي</th><th>استهلاك اليوم</th><th>آخر نشاط</th><th>الإصدار</th><th>الحالة</th>${canUsers()&&!investorShare?"<th>إجراءات</th>":""}</tr>`;
   list.forEach(u => {
     const limitTxt = u.ashiDailyLimit ?? (u.isGuest ? $("guestDailyLimit").value : $("ashiDailyLimit").value);
     html += `<tr><td><b>${esc(userName(u))}</b>${u.notes?`<div class="sub">📝 ${esc(u.notes)}</div>`:""}</td>
-      <td>${investorShare || readOnly() && myRole==="investor" ? "•••" : esc(u.email || u.id)}</td>
+      <td>${investorShare || (readOnly() && myRole==="investor") ? "•••" : esc(u.email || u.id)}</td>
       <td><span class="badge ${u.isGuest?"gold":""}">${u.isGuest?"ضيف":"مسجل"}</span></td>
-      <td>${u.points ?? 0}</td><td>${limitTxt}${u.ashiDailyLimit!=null?" (خاص)":""}</td><td>${u.ashiUsedToday ?? 0}</td>
-      <td>${fmtDate(u.lastActive)}</td><td>${esc(u.appVersion || "—")}</td>
-      <td>${u.suspended?'<span class="badge red">موقوف</span>':'<span class="badge">نشط</span>'}</td>
+      <td class="num">${u.points ?? 0}</td>
+      <td class="num">${limitTxt}${u.ashiDailyLimit!=null?" (خاص)":""}</td>
+      <td class="num">${u.ashiUsedToday ?? 0}</td>
+      <td>${fmtDate(u.lastActive)}</td>
+      <td>${esc(u.appVersion || "—")}</td>
+      <td>${u.suspended?'<span class="badge red">موقوف</span>':'<span class="badge green">نشط</span>'}</td>
       ${canUsers()&&!investorShare?`<td><div class="actions">
-        <button class="ghost small" onclick="grantTo('${esc(u.id)}')">+ نقاط</button>
-        <button class="ghost small" onclick="setLimit('${esc(u.id)}')">الحد</button>
-        <button class="ghost small" onclick="setPoints('${esc(u.id)}')">النقاط</button>
-        <button class="ghost small" onclick="setNote('${esc(u.id)}')">ملاحظة</button>
-        <button class="${u.suspended?"ghost":"danger"} small" onclick="toggleBan('${esc(u.id)}',${!!u.suspended})">${u.suspended?"رفع الإيقاف":"إيقاف"}</button>
+        <button class="ghost xs" onclick="grantTo('${esc(u.id)}')">+ نقاط</button>
+        <button class="ghost xs" onclick="setLimit('${esc(u.id)}')">الحد</button>
+        <button class="ghost xs" onclick="setPoints('${esc(u.id)}')">النقاط</button>
+        <button class="ghost xs" onclick="setNote('${esc(u.id)}')">ملاحظة</button>
+        <button class="${u.suspended?"ghost":"danger"} xs" onclick="toggleBan('${esc(u.id)}',${!!u.suspended})">${u.suspended?"رفع الإيقاف":"إيقاف"}</button>
       </div></td>`:""}</tr>`;
   });
   $("usersWrap").innerHTML = html + "</table></div>";
 }
 $("userSearch").addEventListener("input", renderUsers);
 $("userFilter").addEventListener("change", renderUsers);
+
 function userStats(){
-  const guests = users.filter(u=>u.isGuest).length;
-  $("kUsers").textContent = users.length || "—"; $("sGuests").textContent = users.length ? guests : "—";
-  $("sReg").textContent = users.length ? users.length - guests : "—";
-  $("sPoints").textContent = users.length ? users.reduce((a,u)=>a+(u.points||0),0).toLocaleString("ar") : "—";
-  $("kUsersSub").textContent = users.length ? guests + " ضيف / " + (users.length-guests) + " مسجل" : "يشمل الضيوف والمسجلين";
-  const byVer = {}; users.forEach(u=>{ const v=u.appVersion||"غير معروف"; byVer[v]=(byVer[v]||0)+1; });
-  if (users.length) $("versions").innerHTML = Object.entries(byVer).sort((a,b)=>b[1]-a[1]).map(([v,n]) =>
-    `<div class="bar-row"><span>${esc(v)}</span><div class="bar"><i style="width:${Math.round(n/users.length*100)}%"></i></div><span>${n}</span></div>`).join("");
+  const guests = users.filter(u => u.isGuest).length;
+  $("kUsers").textContent = users.length ? users.length.toLocaleString("ar") : "—";
+  $("sGuests").textContent = users.length ? guests.toLocaleString("ar") : "—";
+  $("sReg").textContent = users.length ? (users.length - guests).toLocaleString("ar") : "—";
+  $("sPoints").textContent = users.length ? users.reduce((a,u) => a + (u.points||0), 0).toLocaleString("ar") : "—";
+  $("kUsersSub").textContent = users.length ? guests + " ضيف / " + (users.length - guests) + " مسجل" : "يشمل الضيوف والمسجلين";
+  const byVer = {};
+  users.forEach(u => { const v = u.appVersion || "غير معروف"; byVer[v] = (byVer[v]||0) + 1; });
+  if (users.length) {
+    $("versions").innerHTML = Object.entries(byVer).sort((a,b) => b[1]-a[1]).map(([v,n]) =>
+      `<div class="bar-row"><span>${esc(v)}</span><div class="bar"><i style="width:${Math.round(n/users.length*100)}%"></i></div><span class="num">${n}</span></div>`).join("");
+  }
 }
-window.grantTo = async id => { const p = Number(prompt("عدد النقاط الممنوحة:")); if (!p) return; await grantPoints(id, p, "منح من قائمة المستخدمين"); };
-window.setPoints = async id => { const p = prompt("رصيد النقاط الجديد:"); if (p===null || p==="") return;
-  try { await updateDoc(doc(db,"users",id), { points:Number(p) }); await log("تعديل نقاط مستخدم", id + " ← " + p); toast("حُدّثت النقاط"); loadUsers(); } catch(e){ toast("فشل: "+e.message); } };
-window.setLimit = async id => { const p = prompt("الحد اليومي الخاص لآشي (فارغ = الحد العام):"); if (p===null) return;
-  try { await updateDoc(doc(db,"users",id), { ashiDailyLimit: p==="" ? null : Number(p) }); await log("تعديل حد آشي لمستخدم", id + " ← " + (p||"عام")); toast("حُدّث الحد"); loadUsers(); } catch(e){ toast("فشل: "+e.message); } };
-window.setNote = async id => { const u = users.find(x=>x.id===id); const p = prompt("ملاحظة إدارية عن المستخدم:", u?.notes || ""); if (p===null) return;
-  try { await updateDoc(doc(db,"users",id), { notes:p }); toast("حُفظت الملاحظة"); loadUsers(); } catch(e){ toast("فشل: "+e.message); } };
-window.toggleBan = async (id, suspended) => { if (!confirm(suspended ? "رفع الإيقاف عن هذا المستخدم؟" : "إيقاف هذا المستخدم عن استخدام التطبيق؟")) return;
-  try { await updateDoc(doc(db,"users",id), { suspended: !suspended }); await log(suspended?"رفع إيقاف مستخدم":"إيقاف مستخدم", id); toast("تم"); loadUsers(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
-async function grantPoints(userKey, points, reason){
-  await addDoc(collection(db,"points_grants"), { user:userKey, points, reason:reason||"", grantedBy:auth.currentUser.email, createdAt:serverTimestamp(), applied:false });
-  const u = users.find(x=>x.id===userKey || x.email===userKey);
-  if (u) { try { await updateDoc(doc(db,"users",u.id), { points: increment(points) }); } catch(e){} }
-  await log("منح نقاط", points + " ← " + userKey + (reason ? " ("+reason+")" : ""));
-  toast("سُجّلت عملية المنح"); loadUsers(); loadLog();
-}
-$("grant").onclick = async () => { const u=$("grantUser").value.trim(), p=Number($("grantPoints").value);
-  if(!u||!p){ toast("أدخل المستخدم وعدد النقاط"); return; }
-  try { await grantPoints(u,p,$("grantReason").value.trim()); $("grantUser").value=""; } catch(e){ toast("فشل المنح: "+e.message); } };
-$("exportCsv").onclick = () => {
-  if (!users.length) { toast("لا مستخدمين للتصدير بعد"); return; }
-  const rows = [["الاسم","البريد","المعرف","النوع","النقاط","حد آشي","استهلاك اليوم","آخر نشاط","الإصدار","الحالة"]];
-  users.forEach(u=>rows.push([userName(u), investorShare?"":(u.email||""), u.id, u.isGuest?"ضيف":"مسجل", u.points??0, u.ashiDailyLimit??"", u.ashiUsedToday??0, fmtDate(u.lastActive), u.appVersion||"", u.suspended?"موقوف":"نشط"]));
-  const csv = "﻿" + rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "jeebak-users.csv"; a.click();
+
+window.grantTo = async id => {
+  const p = Number(prompt("عدد النقاط الممنوحة:"));
+  if (!Number.isFinite(p) || p <= 0) return;
+  await grantPoints(id, p, "منح من قائمة المستخدمين");
+};
+window.setPoints = async id => {
+  const p = prompt("رصيد النقاط الجديد:");
+  if (p === null || p === "") return;
+  const num = Number(p);
+  if (!Number.isFinite(num) || num < 0) { toast("أدخل رقمًا صالحًا", "error"); return; }
+  try { await updateDoc(doc(db,"users",id), { points: num }); await log("تعديل نقاط مستخدم", id + " ← " + num); toast("حُدّثت النقاط", "success"); loadUsers(); loadLog(); }
+  catch(e){ toast("فشل: " + e.message, "error"); }
+};
+window.setLimit = async id => {
+  const p = prompt("الحد اليومي الخاص لآشي (اتركه فارغًا للحد العام):");
+  if (p === null) return;
+  const val = p.trim() === "" ? null : Number(p);
+  if (val !== null && (!Number.isInteger(val) || val < 0 || val > 500)) { toast("أدخل رقمًا صحيحًا بين 0 و 500", "error"); return; }
+  try { await updateDoc(doc(db,"users",id), { ashiDailyLimit: val }); await log("تعديل حد آشي لمستخدم", id + " ← " + (val ?? "عام")); toast("حُدّث الحد", "success"); loadUsers(); loadLog(); }
+  catch(e){ toast("فشل: " + e.message, "error"); }
+};
+window.setNote = async id => {
+  const u = users.find(x => x.id === id);
+  const p = prompt("ملاحظة إدارية عن المستخدم:", u?.notes || "");
+  if (p === null) return;
+  try { await updateDoc(doc(db,"users",id), { notes: p }); toast("حُفظت الملاحظة", "success"); loadUsers(); }
+  catch(e){ toast("فشل: " + e.message, "error"); }
+};
+window.toggleBan = async (id, suspended) => {
+  if (!confirm(suspended ? "رفع الإيقاف عن هذا المستخدم؟" : "إيقاف هذا المستخدم عن استخدام التطبيق؟")) return;
+  try { await updateDoc(doc(db,"users",id), { suspended: !suspended }); await log(suspended ? "رفع إيقاف مستخدم" : "إيقاف مستخدم", id); toast("تم التحديث", "success"); loadUsers(); loadLog(); }
+  catch(e){ toast("فشل: " + e.message, "error"); }
 };
 
-/* ---------- Stats ---------- */
+function updateGrantHint(){
+  const key = $("grantUser").value.trim().toLowerCase();
+  const hint = $("grantHint");
+  if (!key) { hint.textContent = ""; return; }
+  const found = users.find(u => u.id.toLowerCase() === key || (u.email || "").toLowerCase() === key);
+  if (found) hint.textContent = `✓ مستخدم موجود: ${userName(found)} (الرصيد الحالي: ${found.points ?? 0} نقطة)`;
+  else hint.textContent = users.length ? "لم يُعثر عليه ضمن القائمة المحمّلة — سيُحفظ طلب المنح في points_grants." : "";
+}
+$("grantUser").addEventListener("input", updateGrantHint);
+
+async function grantPoints(userKey, points, reason){
+  await addDoc(collection(db,"points_grants"), { user: userKey, points, reason: reason || "", grantedBy: auth.currentUser.email, createdAt: serverTimestamp(), applied: false });
+  const u = users.find(x => x.id === userKey || x.email === userKey);
+  if (u) { try { await updateDoc(doc(db,"users",u.id), { points: increment(points) }); } catch(e){} }
+  await log("منح نقاط", points + " ← " + userKey + (reason ? " (" + reason + ")" : ""));
+  toast("سُجّلت عملية المنح بنجاح", "success");
+  loadUsers();
+  loadLog();
+}
+$("grant").onclick = async () => {
+  if (!canUsers() || investorShare) return;
+  clearFieldErrs(["grantPoints"]);
+  const u = $("grantUser").value.trim(), rawP = $("grantPoints").value.trim(), p = Number(rawP);
+  if (!u) { toast("أدخل البريد أو معرّف المستخدم", "error"); $("grantUser").focus(); return; }
+  if (rawP === "" || !Number.isInteger(p) || p < 1) {
+    setFieldErr("grantPoints", "أدخل عدد نقاط صحيحًا (1 على الأقل).");
+    $("grantPoints").focus();
+    return;
+  }
+  const btn = $("grant"), orig = btn.innerHTML;
+  btn.disabled = true; btn.innerHTML = `<span class="spin">⟳</span><span>جارٍ المنح…</span>`;
+  setFeedback("grantMsg", `<span class="spin">⟳</span> جارٍ التسجيل…`, "");
+  try {
+    await grantPoints(u, p, $("grantReason").value.trim());
+    $("grantUser").value = ""; $("grantReason").value = ""; updateGrantHint();
+    setFeedback("grantMsg", `✓ مُنحت ${p} نقطة (${fmtNowTime()})`, "ok");
+  } catch(e){
+    setFeedback("grantMsg", "✕ فشل المنح: " + esc(e.message), "err");
+    toast("فشل المنح: " + e.message, "error");
+  } finally {
+    btn.disabled = false; btn.innerHTML = orig;
+  }
+};
+
+$("exportCsv").onclick = () => {
+  if (!users.length) { toast("لا مستخدمين للتصدير بعد", "warning"); return; }
+  const rows = [["الاسم","البريد","المعرف","النوع","النقاط","حد آشي","استهلاك اليوم","آخر نشاط","الإصدار","الحالة"]];
+  users.forEach(u => rows.push([userName(u), investorShare ? "" : (u.email||""), u.id, u.isGuest ? "ضيف" : "مسجل", u.points??0, u.ashiDailyLimit??"", u.ashiUsedToday??0, fmtDate(u.lastActive), u.appVersion||"", u.suspended ? "موقوف" : "نشط"]));
+  const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
+  a.download = "jeebak-users.csv";
+  a.click();
+  toast("تم تصدير ملف CSV", "success");
+};
+
+/* ---------- Stats & Crashes ---------- */
 async function loadStats(){
   let days = [];
-  try { const snap = await getDocs(query(collection(db,"stats"), orderBy("date","desc"), limit(7)));
-    days = snap.docs.map(d=>({id:d.id,...d.data()})).reverse();
+  try {
+    const snap = await getDocs(query(collection(db,"stats"), orderBy("date","desc"), limit(7)));
+    days = snap.docs.map(d => ({ id:d.id, ...d.data() })).reverse();
   } catch(e){}
-  window._days = days; drawChart(days);
-  const today = days[days.length-1];
+  window._days = days;
+  drawChart(days);
+  const today = days[days.length - 1];
   if (today) {
     $("kActive").textContent = today.activeUsers ?? today.users ?? "—";
     $("kAshi").textContent = today.ashiMessagesToday ?? today.ashiMessages ?? "—";
@@ -376,80 +2096,204 @@ async function loadStats(){
     if (today.conversionRate !== undefined) $("kConv").textContent = "معدل التحويل: " + today.conversionRate + "%";
     const cost = today.ashiCostUsd ?? ((today.ashiMessagesToday ?? today.ashiMessages ?? 0) * Number($("ashiCostPerMessageUsd").value || 0));
     $("sCost").textContent = "$" + Number(cost).toFixed(2);
-    if (today.topTools) $("topTools").innerHTML = Object.entries(today.topTools).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,n],i,arr)=>
-      `<div class="bar-row"><span>${esc(t)}</span><div class="bar"><i style="width:${Math.round(n/arr[0][1]*100)}%"></i></div><span>${n}</span></div>`).join("");
-    if (today.retention) $("retention").innerHTML = `<div class="tablewrap"><table style="min-width:0"><tr><th>اليوم 1</th><th>اليوم 7</th><th>اليوم 30</th></tr><tr><td>${today.retention.d1??"—"}%</td><td>${today.retention.d7??"—"}%</td><td>${today.retention.d30??"—"}%</td></tr></table></div>`;
-    if (today.cohorts) $("cohort").innerHTML = `<div class="tablewrap"><table><tr><th>الدفعة</th><th>المستخدمون</th><th>أسبوع 1</th><th>أسبوع 2</th><th>أسبوع 4</th></tr>` +
-      today.cohorts.map(c=>`<tr><td>${esc(c.label)}</td><td>${c.users}</td><td>${c.w1??"—"}%</td><td>${c.w2??"—"}%</td><td>${c.w4??"—"}%</td></tr>`).join("") + "</table></div>";
+    if (today.topTools) {
+      $("topTools").innerHTML = Object.entries(today.topTools).sort((a,b) => b[1]-a[1]).slice(0,8).map(([t,n],i,arr) =>
+        `<div class="bar-row"><span>${esc(t)}</span><div class="bar"><i style="width:${Math.round(n/arr[0][1]*100)}%"></i></div><span class="num">${n}</span></div>`).join("");
+    }
+    if (today.retention) {
+      $("retention").innerHTML = `<div class="tablewrap"><table style="min-width:0"><tr><th>اليوم 1</th><th>اليوم 7</th><th>اليوم 30</th></tr><tr><td class="num">${today.retention.d1??"—"}%</td><td class="num">${today.retention.d7??"—"}%</td><td class="num">${today.retention.d30??"—"}%</td></tr></table></div>`;
+    }
+    if (today.cohorts) {
+      $("cohort").innerHTML = `<div class="tablewrap"><table><tr><th>الدفعة</th><th>المستخدمون</th><th>أسبوع 1</th><th>أسبوع 2</th><th>أسبوع 4</th></tr>` +
+        today.cohorts.map(c => `<tr><td>${esc(c.label)}</td><td class="num">${c.users}</td><td class="num">${c.w1??"—"}%</td><td class="num">${c.w2??"—"}%</td><td class="num">${c.w4??"—"}%</td></tr>`).join("") + "</table></div>";
+    }
   }
 }
 function drawChart(days){
-  const c = $("chart"); if (!c) return; const ctx = c.getContext("2d");
+  const c = $("chart");
+  if (!c) return;
+  const ctx = c.getContext("2d");
   ctx.clearRect(0,0,c.width,c.height);
   const light = document.body.classList.contains("light");
-  if (!days.length) { ctx.fillStyle = light ? "#527a76" : "#9fc6c2"; ctx.font = "26px system-ui"; ctx.textAlign="center";
-    ctx.fillText("ستظهر هنا منحنيات النشاط عند ربط التطبيق بالإحصاءات", c.width/2, c.height/2); return; }
-  const max = Math.max(...days.map(d=>Math.max(d.activeUsers??d.users??0, d.ashiMessagesToday??d.ashiMessages??0)), 1);
-  const bw = c.width / (days.length*2+1);
-  days.forEach((d,i)=>{
-    const x = bw*(i*2+1), h1 = (d.activeUsers??d.users??0)/max*220, h2 = (d.ashiMessagesToday??d.ashiMessages??0)/max*220;
-    ctx.fillStyle="#2dd4bf"; ctx.fillRect(x, 255-h1, bw*.8, h1);
-    ctx.fillStyle="#e8c35a"; ctx.fillRect(x+bw*.85, 255-h2, bw*.8, h2);
-    ctx.fillStyle= light?"#527a76":"#9fc6c2"; ctx.font="20px system-ui"; ctx.textAlign="center";
-    ctx.fillText(String(d.date||d.id).slice(5), x+bw*.8, 288);
+  if (!days.length) {
+    ctx.fillStyle = light ? "#4c736f" : "#9fc6c2";
+    ctx.font = "24px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("ستظهر هنا منحنيات النشاط عند ربط التطبيق بالإحصاءات", c.width/2, c.height/2);
+    return;
+  }
+  const max = Math.max(...days.map(d => Math.max(d.activeUsers??d.users??0, d.ashiMessagesToday??d.ashiMessages??0)), 1);
+  const bw = c.width / (days.length * 2 + 1);
+  days.forEach((d,i) => {
+    const x = bw * (i * 2 + 1);
+    const h1 = (d.activeUsers??d.users??0) / max * 210;
+    const h2 = (d.ashiMessagesToday??d.ashiMessages??0) / max * 210;
+    ctx.fillStyle = light ? "#0f766e" : "#2dd4bf";
+    ctx.fillRect(x, 255 - h1, bw * .8, h1);
+    ctx.fillStyle = light ? "#a8790f" : "#e8c35a";
+    ctx.fillRect(x + bw * .85, 255 - h2, bw * .8, h2);
+    ctx.fillStyle = light ? "#4c736f" : "#9fc6c2";
+    ctx.font = "20px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText(String(d.date || d.id).slice(5), x + bw * .8, 288);
   });
-  ctx.font="20px system-ui"; ctx.textAlign="right"; ctx.fillStyle="#2dd4bf"; ctx.fillText("■ نشطون", c.width-20, 28);
-  ctx.fillStyle="#e8c35a"; ctx.fillText("■ رسائل آشي", c.width-150, 28);
+  ctx.font = "20px system-ui"; ctx.textAlign = "right";
+  ctx.fillStyle = light ? "#0f766e" : "#2dd4bf"; ctx.fillText("■ نشطون", c.width - 20, 28);
+  ctx.fillStyle = light ? "#a8790f" : "#e8c35a"; ctx.fillText("■ رسائل آشي", c.width - 140, 28);
 }
 async function loadCrashes(){
-  try { const snap = await getDocs(query(collection(db,"crashes"), orderBy("createdAt","desc"), limit(8)));
-    if (!snap.empty) $("crashes").innerHTML = snap.docs.map(d=>{ const x=d.data();
-      return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="badge red">خطأ</span> <b>${esc(x.title||x.message||"عطل")}</b><div class="sub">${esc(x.appVersion||"")} ${esc(x.device||"")} — ${fmtDate(x.createdAt)}</div></div>`; }).join("");
+  try {
+    const snap = await getDocs(query(collection(db,"crashes"), orderBy("createdAt","desc"), limit(8)));
+    if (!snap.empty) {
+      $("crashes").innerHTML = snap.docs.map(d => {
+        const x = d.data();
+        return `<div style="padding:10px 0;border-bottom:1px solid var(--line-soft)"><span class="badge red">خطأ</span> <b>${esc(x.title||x.message||"عطل")}</b><div class="sub">${esc(x.appVersion||"")} ${esc(x.device||"")} — ${fmtDate(x.createdAt)}</div></div>`;
+      }).join("");
+    }
   } catch(e){}
 }
 
 /* ---------- Roles ---------- */
 async function loadRoles(){
-  let admins = [];
-  try { const snap = await getDocs(collection(db,"admins")); admins = snap.docs.map(d=>({id:d.id,...d.data()})); } catch(e){}
-  let html = `<div class="tablewrap"><table style="min-width:560px"><tr><th>البريد</th><th>الدور</th><th>أضافه</th><th>منذ</th>${canRoles()&&!investorShare?"<th>إجراءات</th>":""}</tr>`;
-  html += `<tr><td><b>${OWNER}</b></td><td><span class="badge gold">المالك</span></td><td>—</td><td>دائمًا</td>${canRoles()&&!investorShare?"<td></td>":""}</tr>`;
-  admins.filter(a=>a.id!==OWNER).forEach(a=>{
-    html += `<tr><td>${esc(a.email||a.id)}</td><td><span class="badge">${ROLE_AR[a.role]||esc(a.role)}</span></td><td>${esc(a.addedBy||"—")}</td><td>${fmtDate(a.createdAt)}</td>
-    ${canRoles()&&!investorShare?`<td><div class="actions">
+  try {
+    const snap = await getDocs(collection(db,"admins"));
+    roleRows = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  } catch(e){ roleRows = []; }
+  renderRoles();
+}
+function renderRoles(){
+  const showActions = canRoles() && !investorShare;
+  let html = `<div class="tablewrap"><table style="min-width:560px"><tr><th>البريد</th><th>الدور</th><th>أضافه</th><th>منذ</th>${showActions?"<th>إجراءات</th>":""}</tr>`;
+  html += `<tr><td><b>${OWNER}</b></td><td><span class="badge gold">المالك</span></td><td>—</td><td>دائمًا</td>${showActions?"<td></td>":""}</tr>`;
+  roleRows.filter(a => a.id !== OWNER).forEach(a => {
+    html += `<tr><td>${investorShare ? "•••" : esc(a.email || a.id)}</td><td><span class="badge">${ROLE_AR[a.role] || esc(a.role)}</span></td><td>${investorShare ? "•••" : esc(a.addedBy || "—")}</td><td>${fmtDate(a.createdAt)}</td>
+    ${showActions ? `<td><div class="actions">
       <select style="width:auto;padding:7px" onchange="changeRole('${esc(a.id)}',this.value)">
-        ${["admin","editor","viewer","investor"].map(r=>`<option value="${r}" ${a.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}
-      </select><button class="danger small" onclick="removeRole('${esc(a.id)}')">حذف</button></div></td>`:""}</tr>`;
+        ${["admin","editor","viewer","investor"].map(r => `<option value="${r}" ${a.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}
+      </select><button class="danger xs" onclick="removeRole('${esc(a.id)}')">حذف</button></div></td>` : ""}</tr>`;
   });
-  $("rolesWrap").innerHTML = html + "</table></div>" + (admins.length<=1 ? `<p class="desc" style="margin-top:12px">لم تُضف صلاحيات بعد. أضف بريد المستثمر بدور «مستثمر» ليرى المؤشرات فقط.</p>` : "");
+  $("rolesWrap").innerHTML = html + "</table></div>" + (roleRows.filter(a => a.id !== OWNER).length === 0 ? `<p class="desc" style="margin:14px 0 0">لم تُضف صلاحيات أخرى بعد. يمكنك إضافة بريد مدير أو محرر أو مستثمر من النموذج أدناه.</p>` : "");
 }
 $("addRole").onclick = async () => {
   const email = $("roleEmail").value.trim().toLowerCase(), role = $("roleSelect").value;
-  if (!email.includes("@")) { toast("أدخل بريدًا صحيحًا"); return; }
-  if (email === OWNER) { toast("المالك له كل الصلاحيات دائمًا"); return; }
-  try { await setDoc(doc(db,"admins",email), { email, role, addedBy: auth.currentUser.email, createdAt: serverTimestamp() });
-    await log("إضافة صلاحية", email + " ← " + ROLE_AR[role]); toast("أُضيفت الصلاحية"); $("roleEmail").value=""; loadRoles(); loadLog();
-  } catch(e){ toast("فشل: "+e.message); }
+  if (!email.includes("@")) { toast("أدخل بريدًا صحيحًا", "error"); return; }
+  if (email === OWNER) { toast("المالك له كل الصلاحيات دائمًا", "warning"); return; }
+  try {
+    await setDoc(doc(db,"admins",email), { email, role, addedBy: auth.currentUser.email, createdAt: serverTimestamp() });
+    await log("إضافة صلاحية", email + " ← " + ROLE_AR[role]);
+    toast("أُضيفت الصلاحية", "success");
+    $("roleEmail").value = "";
+    loadRoles(); loadLog();
+  } catch(e){ toast("فشل: " + e.message, "error"); }
 };
-window.changeRole = async (email, role) => { try { await updateDoc(doc(db,"admins",email), { role });
-  await log("تغيير صلاحية", email + " ← " + ROLE_AR[role]); toast("حُدّث الدور"); loadRoles(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
-window.removeRole = async email => { if (!confirm("حذف صلاحية " + email + "؟")) return;
-  try { await deleteDoc(doc(db,"admins",email)); await log("حذف صلاحية", email); toast("حُذفت"); loadRoles(); loadLog(); } catch(e){ toast("فشل: "+e.message); } };
-
+window.changeRole = async (email, role) => {
+  try {
+    await updateDoc(doc(db,"admins",email), { role });
+    await log("تغيير صلاحية", email + " ← " + ROLE_AR[role]);
+    toast("حُدّث الدور", "success");
+    loadRoles(); loadLog();
+  } catch(e){ toast("فشل: " + e.message, "error"); }
+};
+window.removeRole = async email => {
+  if (!confirm("حذف صلاحية " + email + "؟")) return;
+  try {
+    await deleteDoc(doc(db,"admins",email));
+    await log("حذف صلاحية", email);
+    toast("حُذفت الصلاحية", "success");
+    loadRoles(); loadLog();
+  } catch(e){ toast("فشل: " + e.message, "error"); }
+};
 
 /* ---------- Notifications ---------- */
-const NOTIF_TARGET_AR = {all:"كل المستخدمين",guests:"الضيوف",registered:"المسجلون",user:"مستخدم محدد"};
+const NOTIF_TARGET_AR = {all:"كل المستخدمين",guests:"الضيوف فقط",registered:"المسجلون فقط",user:"مستخدم محدد"};
 const NOTIF_STATUS_AR = {queued:"في الانتظار",sending:"جارٍ الإرسال",sent:"أُرسل",failed:"فشل",cancelled:"أُلغي"};
-$("notifTarget").addEventListener("change", () => $("notifUserWrap").classList.toggle("hidden", $("notifTarget").value !== "user"));
+const NOTIF_STATUS_CLS = {queued:"gold",sending:"",sent:"green",failed:"red",cancelled:"muted"};
+
+function setNotifMode(isSchedule){
+  notifScheduleMode = isSchedule;
+  $("notifModeNow").classList.toggle("active", !isSchedule);
+  $("notifModeNow").setAttribute("aria-selected", String(!isSchedule));
+  $("notifModeSchedule").classList.toggle("active", isSchedule);
+  $("notifModeSchedule").setAttribute("aria-selected", String(isSchedule));
+  $("notifScheduleWrap").classList.toggle("hidden", !isSchedule);
+  $("sendNotif").textContent = isSchedule ? "جدولة الإشعار" : "إرسال الإشعار الآن";
+  if (isSchedule && !$("notifSchedule").value) {
+    $("notifSchedule").value = toLocalDatetimeInput(new Date(Date.now() + 3600000));
+  }
+  updateNotifPreview();
+}
+$("notifModeNow").onclick = () => setNotifMode(false);
+$("notifModeSchedule").onclick = () => setNotifMode(true);
+
+function updateNotifAudience(){
+  const t = $("notifTarget").value;
+  $("notifUserWrap").classList.toggle("hidden", t !== "user");
+  const total = users.length;
+  const guests = users.filter(u => u.isGuest).length;
+  const reg = total - guests;
+  const el = $("notifAudienceEst");
+  const note = total >= 500 ? " (أول 500 محمّل)" : total ? " (من المستخدمين المحمّلين)" : "";
+  if (t === "all") el.innerHTML = total ? `الجمهور التقديري: <b>${total.toLocaleString("ar")}</b> مستخدم${note}` : `الجمهور التقديري: <b>كل المستخدمين</b> (بانتظار تحميل قائمة المستخدمين)`;
+  else if (t === "guests") el.innerHTML = total ? `الجمهور التقديري: <b>${guests.toLocaleString("ar")}</b> ضيف${note}` : `الجمهور التقديري: <b>الضيوف فقط</b>`;
+  else if (t === "registered") el.innerHTML = total ? `الجمهور التقديري: <b>${reg.toLocaleString("ar")}</b> مسجل${note}` : `الجمهور التقديري: <b>المسجلون فقط</b>`;
+  else {
+    const uid = $("notifUserId").value.trim();
+    const match = uid ? users.find(u => u.id === uid || (u.email || "").toLowerCase() === uid.toLowerCase()) : null;
+    el.innerHTML = uid ? (match ? `الهدف: <b>${esc(userName(match))}</b> (${esc(match.isGuest?"ضيف":"مسجل")})` : `الهدف: معرّف <b>${esc(uid)}</b> (غير ظاهر في أول 500)`) : `أدخل معرّف المستخدم لتحديد الجمهور`;
+  }
+  $("prevNotifTarget").textContent = t === "user" ? ($("notifUserId").value.trim() || "مستخدم محدد") : NOTIF_TARGET_AR[t];
+}
+
+function updateNotifPreview(){
+  const title = $("notifTitle").value.trim();
+  const body = $("notifBody").value.trim();
+  $("prevNotifTitle").textContent = title || "عنوان الإشعار";
+  $("prevNotifBody").textContent = body || "نص الإشعار يظهر هنا كما سيصل لجهاز الطالب…";
+  updateCounter("cntNotifTitle", $("notifTitle").value.length, 65);
+  updateCounter("cntNotifBody", $("notifBody").value.length, 180);
+  if (notifScheduleMode && $("notifSchedule").value) {
+    $("prevNotifTime").textContent = fmtDate($("notifSchedule").value);
+  } else {
+    $("prevNotifTime").textContent = "الآن";
+  }
+  updateNotifAudience();
+}
+
+["notifTitle","notifBody","notifUserId","notifSchedule"].forEach(id => {
+  $(id).addEventListener("input", () => { setFieldErr(id, ""); updateNotifPreview(); });
+});
+$("notifTarget").addEventListener("change", updateNotifPreview);
+
+$("clearNotifBtn").onclick = () => {
+  $("notifTitle").value = ""; $("notifBody").value = ""; $("notifUserId").value = ""; $("notifSchedule").value = "";
+  clearFieldErrs(["notifTitle","notifBody","notifUserId","notifSchedule"]);
+  setNotifMode(false);
+  updateNotifPreview();
+};
+
 $("sendNotif").onclick = async () => {
   if (!canConfig() || investorShare) return;
+  clearFieldErrs(["notifTitle","notifBody","notifUserId","notifSchedule"]);
   const title = $("notifTitle").value.trim(), body = $("notifBody").value.trim(), target = $("notifTarget").value;
   const userId = $("notifUserId").value.trim();
-  if (!title || !body) { toast("اكتب عنوان الإشعار ونصه"); return; }
-  if (target === "user" && !userId) { toast("أدخل معرّف المستخدم"); return; }
-  const sched = $("notifSchedule").value ? new Date($("notifSchedule").value) : new Date();
-  if (isNaN(sched)) { toast("موعد الإرسال غير صالح"); return; }
-  $("sendNotif").disabled = true;
+  let ok = true;
+  if (!title) { setFieldErr("notifTitle", "اكتب عنوان الإشعار."); ok = false; }
+  if (!body) { setFieldErr("notifBody", "اكتب نص الإشعار."); ok = false; }
+  if (target === "user" && !userId) { setFieldErr("notifUserId", "أدخل معرّف المستخدم."); ok = false; }
+
+  let sched = new Date();
+  if (notifScheduleMode) {
+    const rawSched = $("notifSchedule").value;
+    const parsed = parseLocalDt(rawSched);
+    if (!rawSched || !parsed) { setFieldErr("notifSchedule", "اختر موعد إرسال صالحًا."); ok = false; }
+    else if (parsed.getTime() < Date.now() - 60000) { setFieldErr("notifSchedule", "اختر وقتًا مستقبليًا أو استخدم «إرسال فوري»."); ok = false; }
+    else sched = parsed;
+  }
+  if (!ok) { toast("راجع الحقول المطلوبة قبل الإرسال", "error"); return; }
+
+  const btn = $("sendNotif"), orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spin">⟳</span><span>جارٍ الإضافة للصف…</span>`;
   try {
     await addDoc(collection(db,"notifications"), {
       title, body,
@@ -458,32 +2302,152 @@ $("sendNotif").onclick = async () => {
       scheduledAt: sched, status: "queued",
       createdBy: auth.currentUser.email, createdAt: serverTimestamp()
     });
-    await log("جدولة إشعار", title + " ← " + (target==="user" ? userId : NOTIF_TARGET_AR[target]));
-    toast("جُدول الإشعار، وسيعالجه وسيط الإرسال في موعده");
-    $("notifMsg").textContent = "موعد الإرسال: " + sched.toLocaleString("ar");
+    await log(notifScheduleMode ? "جدولة إشعار" : "إرسال إشعار فوري", title + " ← " + (target === "user" ? userId : NOTIF_TARGET_AR[target]));
+    toast(notifScheduleMode ? "جُدول الإشعار وسيعالجه وسيط الإرسال في موعده" : "أُضيف الإشعار لقائمة الانتظار للإرسال الفوري", "success");
+    setFeedback("notifMsg", `✓ أُضيف للصف (${notifScheduleMode ? fmtDate(sched) : "فوري"})`, "ok");
     $("notifTitle").value = ""; $("notifBody").value = ""; $("notifUserId").value = ""; $("notifSchedule").value = "";
-    loadNotifications(); loadLog();
-  } catch(e){ toast("فشل الجدولة: " + e.message); }
-  $("sendNotif").disabled = false;
+    setNotifMode(false);
+    updateNotifPreview();
+    await loadNotifications();
+    loadLog();
+  } catch(e){
+    setFeedback("notifMsg", "✕ فشل الإرسال: " + esc(e.message), "err");
+    toast("فشل الجدولة: " + e.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = notifScheduleMode ? "جدولة الإشعار" : "إرسال الإشعار الآن";
+  }
 };
+
 async function loadNotifications(){
   try {
     const snap = await getDocs(query(collection(db,"notifications"), orderBy("createdAt","desc"), limit(30)));
-    if (snap.empty) return;
-    $("notifWrap").innerHTML = `<div class="tablewrap"><table style="min-width:700px"><tr><th>العنوان</th><th>النص</th><th>الجمهور</th><th>موعد الإرسال</th><th>الحالة</th><th>أنشأه</th></tr>` +
-      snap.docs.map(d=>{ const x=d.data(); const st=x.status||"queued";
-        return `<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.body)}</td><td>${esc(NOTIF_TARGET_AR[x.targetType] || x.target || "الكل")}${x.targetType==="user" ? " ("+esc(x.target)+")" : ""}</td><td>${fmtDate(x.scheduledAt)}</td><td><span class="badge ${st==="sent"?"":st==="failed"?"red":"gold"}">${NOTIF_STATUS_AR[st]||esc(st)}</span></td><td>${investorShare?"•••":esc(x.createdBy||"")}</td></tr>`; }).join("") + "</table></div>";
-  } catch(e){}
+    notifRows = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  } catch(e){ notifRows = []; }
+  renderNotifications();
+  renderOverviewNotif();
 }
+
+function renderOverviewNotif(){
+  const last = notifRows[0];
+  const badge = $("ovNotifBadge");
+  if (!last) {
+    badge.className = "badge muted"; badge.textContent = "لا يوجد";
+    $("ovNotifBody").textContent = "لم يُرسل أو يُجدول أي إشعار بعد.";
+    $("ovNotifTime").textContent = "—";
+    return;
+  }
+  const st = last.status || "queued";
+  badge.className = "badge " + (NOTIF_STATUS_CLS[st] || "muted");
+  badge.textContent = NOTIF_STATUS_AR[st] || st;
+  $("ovNotifBody").textContent = (last.title || "") + (last.body ? " — " + last.body.slice(0, 60) + (last.body.length > 60 ? "…" : "") : "");
+  $("ovNotifTime").textContent = (NOTIF_TARGET_AR[last.targetType] || last.target || "الكل") + " · " + fmtDate(last.scheduledAt);
+}
+
+function renderNotifications(){
+  const pills = $("notifSummaryPills");
+  if (!notifRows.length) {
+    pills.innerHTML = "";
+    $("notifWrap").innerHTML = `<div class="empty"><strong>لا إشعارات بعد</strong>اكتب أول إشعار في النموذج أعلاه واضغط إرسال أو جدولة ليظهر هنا مع حالته وخيارات الإلغاء أو التكرار.</div>`;
+    return;
+  }
+  const counts = { queued:0, sent:0, failed:0, cancelled:0 };
+  notifRows.forEach(x => { const s = x.status || "queued"; if (counts[s] !== undefined) counts[s]++; });
+  pills.innerHTML =
+    (counts.queued ? `<span class="badge gold">انتظار: ${counts.queued}</span>` : "") +
+    (counts.sent ? `<span class="badge green">أُرسل: ${counts.sent}</span>` : "") +
+    (counts.failed ? `<span class="badge red">فشل: ${counts.failed}</span>` : "") +
+    (counts.cancelled ? `<span class="badge muted">مُلغى: ${counts.cancelled}</span>` : "");
+
+  const canEdit = canConfig() && !investorShare;
+  $("notifWrap").innerHTML = `<div class="tablewrap"><table style="min-width:760px"><tr><th>العنوان</th><th>النص</th><th>الجمهور</th><th>موعد الإرسال</th><th>الحالة</th><th>أنشأه</th>${canEdit?"<th>إجراءات</th>":""}</tr>` +
+    notifRows.map(x => {
+      const st = x.status || "queued";
+      const cls = NOTIF_STATUS_CLS[st] || "muted";
+      const targetTxt = (NOTIF_TARGET_AR[x.targetType] || x.target || "الكل") + (x.targetType === "user" ? " (" + esc(x.target) + ")" : "");
+      return `<tr>
+        <td><b>${esc(x.title)}</b></td>
+        <td style="max-width:260px">${esc(x.body)}</td>
+        <td>${targetTxt}</td>
+        <td>${fmtDate(x.scheduledAt)}</td>
+        <td><span class="badge ${cls}">${NOTIF_STATUS_AR[st] || esc(st)}</span></td>
+        <td>${investorShare ? "•••" : esc(x.createdBy || "—")}</td>
+        ${canEdit ? `<td><div class="actions">
+          ${st === "queued" ? `<button type="button" class="danger xs" data-cancel-notif="${esc(x.id)}">إلغاء</button>` : ""}
+          <button type="button" class="ghost xs" data-dup-notif="${esc(x.id)}">نسخ / إعادة</button>
+        </div></td>` : ""}
+      </tr>`;
+    }).join("") + `</table></div>`;
+}
+
+// Event delegation for Notification table actions (safe against special characters/quotes)
+$("notifWrap").addEventListener("click", async e => {
+  const cancelBtn = e.target.closest("[data-cancel-notif]");
+  const dupBtn = e.target.closest("[data-dup-notif]");
+  if (cancelBtn) {
+    if (!canConfig() || investorShare) return;
+    const id = cancelBtn.dataset.cancelNotif;
+    const item = notifRows.find(n => n.id === id);
+    if (!confirm(`إلغاء الإشعار المجدول «${item?.title || ""}»؟`)) return;
+    cancelBtn.disabled = true;
+    try {
+      await updateDoc(doc(db,"notifications",id), { status: "cancelled" });
+      await log("إلغاء إشعار", item?.title || id);
+      toast("أُلغي الإشعار", "success");
+      await loadNotifications();
+      loadLog();
+    } catch(err){
+      toast("فشل الإلغاء: " + err.message, "error");
+      cancelBtn.disabled = false;
+    }
+  } else if (dupBtn) {
+    const id = dupBtn.dataset.dupNotif;
+    const item = notifRows.find(n => n.id === id);
+    if (!item) return;
+    $("notifTitle").value = item.title || "";
+    $("notifBody").value = item.body || "";
+    const tt = ["all","guests","registered","user"].includes(item.targetType) ? item.targetType : "all";
+    $("notifTarget").value = tt;
+    $("notifUserId").value = tt === "user" ? (item.target || "") : "";
+    $("notifSchedule").value = "";
+    setNotifMode(false);
+    updateNotifPreview();
+    goToPage("notifications");
+    setTimeout(() => $("notifTitle").focus(), 140);
+    toast("نُسخ الإشعار إلى المحرر — راجعه ثم اضغط إرسال", "info");
+  }
+});
 
 /* ---------- Log ---------- */
 async function loadLog(){
-  try { const snap = await getDocs(query(collection(db,"admin_log"), orderBy("createdAt","desc"), limit(30)));
-    if (snap.empty) return;
-    $("logWrap").innerHTML = `<div class="tablewrap"><table style="min-width:620px"><tr><th>العملية</th><th>التفاصيل</th><th>بواسطة</th><th>الوقت</th></tr>` +
-      snap.docs.map(d=>{ const x=d.data(); return `<tr><td><b>${esc(x.action)}</b></td><td>${esc(x.details||"")}</td><td>${investorShare?"•••":esc(x.by||"")}</td><td>${fmtDate(x.createdAt)}</td></tr>`; }).join("") + "</table></div>";
-  } catch(e){}
+  try {
+    const snap = await getDocs(query(collection(db,"admin_log"), orderBy("createdAt","desc"), limit(30)));
+    logRows = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  } catch(e){ logRows = []; }
+  renderLog();
 }
+function renderLog(){
+  if (!logRows.length) {
+    $("logWrap").innerHTML = `<div class="empty"><strong>لا نشاط مسجل بعد</strong>أي تغيير تقوم به من لوحة التحكم سيُوثّق هنا تلقائيًا مع اسم المستخدم والوقت.</div>`;
+    return;
+  }
+  $("logWrap").innerHTML = `<div class="tablewrap"><table style="min-width:620px"><tr><th>العملية</th><th>التفاصيل</th><th>بواسطة</th><th>الوقت</th></tr>` +
+    logRows.map(x => `<tr><td><b>${esc(x.action)}</b></td><td>${esc(x.details || "")}</td><td>${investorShare ? "•••" : esc(x.by || "")}</td><td>${fmtDate(x.createdAt)}</td></tr>`).join("") + `</table></div>`;
+}
+
+// Warn before leaving tab with unsaved control changes
+window.addEventListener("beforeunload", e => {
+  if (canConfig() && !investorShare && getDirtyKeys().length > 0) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+
+// Initial static UI sync
+syncSwitchStates();
+updateBudgetCalc();
+preview();
+updateNotifPreview();
 </script>
 </body>
 </html>

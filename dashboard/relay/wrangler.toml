@@ -1,0 +1,10 @@
+name = "jeebak-notification-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Free tier: cron trigger runs every minute to process the notifications queue.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+FIRESTORE_DATABASE_ID = "ai-studio-android-jeebak-0c6f4ecb-588e-4e32-af94-21411b19beb6"
