@@ -587,6 +587,16 @@ canvas{width:100%;height:250px}
   .toggle-grid{grid-template-columns:1fr}
   .bar-row{grid-template-columns:96px 1fr 40px;gap:8px}
 }
+
+.user-row{cursor:pointer}.user-row:hover{background:rgba(45,212,191,.07)}
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:80;display:grid;place-items:center;padding:16px}
+.modal{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.modal .head{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#0f5654,#083232);display:grid;place-items:center;font-size:26px;color:var(--gold);border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.kv div{background:rgba(127,180,175,.08);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kv small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.kv b{word-break:break-all}
+.modal .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 </style>
 </head>
 <body>
@@ -1301,6 +1311,22 @@ canvas{width:100%;height:250px}
 </main>
 </div>
 
+
+<div id="userModal" class="modal-back hidden" role="dialog" aria-modal="true">
+ <div class="modal">
+  <div class="head"><div style="display:flex;gap:14px;align-items:center"><div class="avatar">👤</div>
+   <div><h2 id="umName" style="margin:0">—</h2><div class="sub" id="umSub">—</div></div></div>
+   <button class="ghost small" onclick="closeUser()">✕ إغلاق</button></div>
+  <div class="kv" id="umFields"></div>
+  <div id="umActions" class="acts"></div>
+  <div id="umNotify" style="margin-top:20px">
+   <h3>إرسال إشعار لهذا المستخدم</h3>
+   <label>العنوان</label><input id="umNotifTitle" placeholder="عنوان الإشعار">
+   <label>النص</label><textarea id="umNotifBody" placeholder="نص الإشعار…"></textarea>
+   <div style="margin-top:14px"><button onclick="sendUserNotif()">إرسال الآن</button> <span id="umNotifMsg" class="sub"></span></div>
+  </div>
+ </div>
+</div>
 <div id="toast" role="status" aria-live="polite"><span class="toast-ico" id="toastIco"></span><span id="toastText"></span></div>
 
 <script type="module">
@@ -1951,7 +1977,7 @@ function renderUsers(){
   let html = `<div class="tablewrap"><table><tr><th>الاسم</th><th>البريد / المعرّف</th><th>النوع</th><th>النقاط</th><th>حد آشي</th><th>استهلاك اليوم</th><th>آخر نشاط</th><th>الإصدار</th><th>الحالة</th>${canUsers()&&!investorShare?"<th>إجراءات</th>":""}</tr>`;
   list.forEach(u => {
     const limitTxt = u.ashiDailyLimit ?? (u.isGuest ? $("guestDailyLimit").value : $("ashiDailyLimit").value);
-    html += `<tr><td><b>${esc(userName(u))}</b>${u.notes?`<div class="sub">📝 ${esc(u.notes)}</div>`:""}</td>
+    html += `<tr class="user-row" onclick="openUser('${esc(u.id)}')" title="عرض التفاصيل"><td><b>${esc(userName(u))}</b>${u.notes?`<div class="sub">📝 ${esc(u.notes)}</div>`:""}</td>
       <td>${investorShare || (readOnly() && myRole==="investor") ? "•••" : esc(u.email || u.id)}</td>
       <td><span class="badge ${u.isGuest?"gold":""}">${u.isGuest?"ضيف":"مسجل"}</span></td>
       <td class="num">${u.points ?? 0}</td>
@@ -1960,7 +1986,7 @@ function renderUsers(){
       <td>${fmtDate(u.lastActive)}</td>
       <td>${esc(u.appVersion || "—")}</td>
       <td>${u.suspended?'<span class="badge red">موقوف</span>':'<span class="badge green">نشط</span>'}</td>
-      ${canUsers()&&!investorShare?`<td><div class="actions">
+      ${canUsers()&&!investorShare?`<td><div class="actions" onclick="event.stopPropagation()">
         <button class="ghost xs" onclick="grantTo('${esc(u.id)}')">+ نقاط</button>
         <button class="ghost xs" onclick="setLimit('${esc(u.id)}')">الحد</button>
         <button class="ghost xs" onclick="setPoints('${esc(u.id)}')">النقاط</button>
@@ -2076,6 +2102,62 @@ $("exportCsv").onclick = () => {
   a.download = "jeebak-users.csv";
   a.click();
   toast("تم تصدير ملف CSV", "success");
+};
+
+/* ---------- User detail modal ---------- */
+let umUser = null;
+window.openUser = id => {
+  const u = users.find(x => x.id === id); if (!u) return; umUser = u;
+  const hide = investorShare || (readOnly() && myRole === "investor");
+  $("umName").textContent = userName(u);
+  $("umSub").innerHTML = `<span class="badge ${u.isGuest?"gold":""}">${u.isGuest?"ضيف":"مسجل"}</span> ${u.suspended?'<span class="badge red">موقوف</span>':'<span class="badge green">نشط</span>'}`;
+  const limitTxt = u.ashiDailyLimit ?? (u.isGuest ? $("guestDailyLimit").value : $("ashiDailyLimit").value);
+  const F = [
+    ["البريد الإلكتروني", hide ? "•••" : (u.email || "—")],
+    ["معرّف المستخدم", hide ? "•••" : u.id],
+    ["النقاط", u.points ?? 0],
+    ["حد آشي اليومي", limitTxt + (u.ashiDailyLimit!=null ? " (خاص)" : " (عام)")],
+    ["استهلاك آشي اليوم", u.ashiUsedToday ?? 0],
+    ["تاريخ الاستهلاك", u.ashiUsedDate || u.ashiUsageDate || "—"],
+    ["آخر نشاط", fmtDate(u.lastActive)],
+    ["إصدار التطبيق", u.appVersion || "—"],
+    ["المنصة", u.platform || "—"],
+    ["رمز الإشعارات FCM", u.fcmToken ? "مسجّل ✓" : "غير مسجّل"],
+    ["الحالة", u.suspended ? "موقوف" : "نشط"],
+    ["تاريخ الإنشاء", fmtDate(u.createdAt)],
+    ["آخر تحديث", fmtDate(u.updatedAt)],
+    ["ملاحظات إدارية", u.notes || "—"],
+  ];
+  $("umFields").innerHTML = F.map(([k,v]) => `<div><small>${k}</small><b>${esc(v)}</b></div>`).join("");
+  const canEdit = canUsers() && !investorShare;
+  $("umActions").innerHTML = canEdit ? `
+    <button class="small" onclick="grantTo('${esc(u.id)}')">+ منح نقاط</button>
+    <button class="ghost small" onclick="setPoints('${esc(u.id)}')">تعديل النقاط</button>
+    <button class="ghost small" onclick="setLimit('${esc(u.id)}')">تعيين الحد</button>
+    <button class="ghost small" onclick="setNote('${esc(u.id)}')">تعديل الملاحظة</button>
+    <button class="${u.suspended?"ghost":"danger"} small" onclick="toggleBan('${esc(u.id)}',${!!u.suspended})">${u.suspended?"رفع الإيقاف":"إيقاف المستخدم"}</button>` : "";
+  $("umNotify").classList.toggle("hidden", !(canConfig() && !investorShare));
+  $("umNotifMsg").textContent = "";
+  $("userModal").classList.remove("hidden");
+};
+window.closeUser = () => { $("userModal").classList.add("hidden"); umUser = null; };
+$("userModal").addEventListener("click", e => { if (e.target === $("userModal")) closeUser(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeUser(); });
+window.sendUserNotif = async () => {
+  if (!umUser) return;
+  const title = $("umNotifTitle").value.trim(), body = $("umNotifBody").value.trim();
+  if (!title || !body) { toast("اكتب عنوان الإشعار ونصه"); return; }
+  try {
+    await addDoc(collection(db,"notifications"), {
+      title, body, target: umUser.id, targetType: "user",
+      scheduledAt: new Date(), status: "queued",
+      createdBy: auth.currentUser.email, createdAt: serverTimestamp()
+    });
+    await log("إشعار لمستخدم", title + " ← " + umUser.id);
+    $("umNotifMsg").textContent = "جُدول الإشعار وسيُرسل عبر الوسيط خلال دقيقة.";
+    $("umNotifTitle").value = ""; $("umNotifBody").value = "";
+    toast("جُدول إشعار المستخدم"); loadNotifications(); loadLog();
+  } catch(e){ toast("فشل الإرسال: " + e.message); }
 };
 
 /* ---------- Stats & Crashes ---------- */
