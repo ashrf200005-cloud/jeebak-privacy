@@ -1281,6 +1281,15 @@ canvas{width:100%;height:250px}
         </div>
       </div>
     </div>
+    
+    <div class="grid" style="margin-bottom:18px">
+      <div class="card kpi"><h3>👑 المالك</h3><div class="delta" style="font-size:13px;line-height:1.8;color:var(--muted)">كل الصلاحيات: التحكم، المستخدمون، الإشعارات، وإدارة الصلاحيات نفسها. شخص واحد فقط.</div></div>
+      <div class="card kpi"><h3>🛡 مدير</h3><div class="delta" style="font-size:13px;line-height:1.8;color:var(--muted)">التحكم بالإعدادات والإعلانات، إدارة المستخدمين والنقاط، إرسال الإشعارات. لا يدير الصلاحيات.</div></div>
+      <div class="card kpi"><h3>✏️ محرر</h3><div class="delta" style="font-size:13px;line-height:1.8;color:var(--muted)">الإعدادات والإعلانات والإشعارات فقط. لا يرى إجراءات المستخدمين ولا يعدّل نقاطهم.</div></div>
+      <div class="card kpi"><h3>👁 مشاهد</h3><div class="delta" style="font-size:13px;line-height:1.8;color:var(--muted)">عرض المؤشرات والإحصاءات والمستخدمين فقط، دون أي تعديل.</div></div>
+      <div class="card kpi"><h3>💼 مستثمر</h3><div class="delta" style="font-size:13px;line-height:1.8;color:var(--muted)">عرض فقط مع إخفاء بريدات المستخدمين. مناسب لإطلاع المستثمر على النمو والإيرادات.</div></div>
+    </div>
+    <p class="desc">لمنح الوصول: أدخل بريد الشخص (نفس بريد حساب Google الذي سيسجل به) واختر دوره ثم «إضافة الصلاحية»، وبعدها انسخ رسالة الدعوة وأرسلها له. يسجل دخوله من رابط اللوحة مباشرة دون أي خطوة إضافية.</p>
     <div id="rolesWrap"><div class="empty">جارٍ التحميل…</div></div>
     <div class="edit-roles" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft)">
       <h3 style="margin-top:0">إضافة صلاحية جديدة</h3>
@@ -1288,7 +1297,7 @@ canvas{width:100%;height:250px}
         <div class="field"><label class="first" for="roleEmail">البريد الإلكتروني</label><input id="roleEmail" placeholder="person@example.com"></div>
         <div class="field"><label class="first" for="roleSelect">الدور</label><select id="roleSelect"><option value="admin">مدير</option><option value="editor">محرر</option><option value="viewer">مشاهد</option><option value="investor">مستثمر (عرض فقط)</option></select></div>
       </div>
-      <div style="margin-top:14px"><button id="addRole">إضافة الصلاحية</button></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button id="addRole">إضافة الصلاحية</button><button id="copyInvite" class="ghost">نسخ رسالة الدعوة</button> <span id="inviteMsg" class="sub"></span></div>
     </div>
   </div>
 </section>
@@ -1404,7 +1413,15 @@ function updateLastUpdated(){
   $("lastUpdatedTime").textContent = fmtNowTime();
   $("lastUpdated").classList.remove("hidden");
 }
-function userName(u){ return u.displayName || u.name || (u.isGuest ? "ضيف " + String(u.id).slice(0,6) : "مستخدم"); }
+function isGeneratedName(n){ return /^طالب\s*\d+$/.test(String(n||"").trim()) || /^ضيف\s/.test(String(n||"").trim()); }
+function userName(u){
+  const real = [u.displayName, u.profileName, u.name].find(n => n && !isGeneratedName(n));
+  return real || u.displayName || u.name || (u.isGuest ? "ضيف " + String(u.id).slice(0,6) : "مستخدم");
+}
+function generatedName(u){
+  const g = [u.displayName, u.name, u.guestName].find(n => n && isGeneratedName(n));
+  return g && g !== userName(u) ? g : "";
+}
 
 /* ---------- Navigation ---------- */
 function goToPage(page, scrollTargetId){
@@ -1977,7 +1994,7 @@ function renderUsers(){
   let html = `<div class="tablewrap"><table><tr><th>الاسم</th><th>البريد / المعرّف</th><th>النوع</th><th>النقاط</th><th>حد آشي</th><th>استهلاك اليوم</th><th>آخر نشاط</th><th>الإصدار</th><th>الحالة</th>${canUsers()&&!investorShare?"<th>إجراءات</th>":""}</tr>`;
   list.forEach(u => {
     const limitTxt = u.ashiDailyLimit ?? (u.isGuest ? $("guestDailyLimit").value : $("ashiDailyLimit").value);
-    html += `<tr class="user-row" onclick="openUser('${esc(u.id)}')" title="عرض التفاصيل"><td><b>${esc(userName(u))}</b>${u.notes?`<div class="sub">📝 ${esc(u.notes)}</div>`:""}</td>
+    html += `<tr class="user-row" onclick="openUser('${esc(u.id)}')" title="عرض التفاصيل"><td><b>${esc(userName(u))}</b>${generatedName(u)?`<div class="sub">الاسم المولّد: ${esc(generatedName(u))}</div>`:""}${u.notes?`<div class="sub">📝 ${esc(u.notes)}</div>`:""}</td>
       <td>${investorShare || (readOnly() && myRole==="investor") ? "•••" : esc(u.email || u.id)}</td>
       <td><span class="badge ${u.isGuest?"gold":""}">${u.isGuest?"ضيف":"مسجل"}</span></td>
       <td class="num">${u.points ?? 0}</td>
@@ -2114,6 +2131,7 @@ window.openUser = id => {
   const limitTxt = u.ashiDailyLimit ?? (u.isGuest ? $("guestDailyLimit").value : $("ashiDailyLimit").value);
   const F = [
     ["البريد الإلكتروني", hide ? "•••" : (u.email || "—")],
+    ["الاسم المولّد (ضيف)", generatedName(u) || "—"],
     ["معرّف المستخدم", hide ? "•••" : u.id],
     ["النقاط", u.points ?? 0],
     ["حد آشي اليومي", limitTxt + (u.ashiDailyLimit!=null ? " (خاص)" : " (عام)")],
@@ -2245,17 +2263,26 @@ async function loadRoles(){
 }
 function renderRoles(){
   const showActions = canRoles() && !investorShare;
-  let html = `<div class="tablewrap"><table style="min-width:560px"><tr><th>البريد</th><th>الدور</th><th>أضافه</th><th>منذ</th>${showActions?"<th>إجراءات</th>":""}</tr>`;
-  html += `<tr><td><b>${OWNER}</b></td><td><span class="badge gold">المالك</span></td><td>—</td><td>دائمًا</td>${showActions?"<td></td>":""}</tr>`;
+  let html = `<div class="tablewrap"><table style="min-width:560px"><tr><th>البريد</th><th>الدور</th><th>الحالة</th><th>أضافه</th><th>منذ</th><th>آخر دخول</th>${showActions?"<th>إجراءات</th>":""}</tr>`;
+  html += `<tr><td><b>${OWNER}</b></td><td><span class="badge gold">المالك</span></td><td><span class="badge green">نشط</span></td><td>—</td><td>دائمًا</td><td>—</td>${showActions?"<td></td>":""}</tr>`;
   roleRows.filter(a => a.id !== OWNER).forEach(a => {
-    html += `<tr><td>${investorShare ? "•••" : esc(a.email || a.id)}</td><td><span class="badge">${ROLE_AR[a.role] || esc(a.role)}</span></td><td>${investorShare ? "•••" : esc(a.addedBy || "—")}</td><td>${fmtDate(a.createdAt)}</td>
+    html += `<tr><td>${investorShare ? "•••" : esc(a.email || a.id)}</td><td><span class="badge">${ROLE_AR[a.role] || esc(a.role)}</span></td><td><span class="badge green">مفعّلة</span></td><td>${investorShare ? "•••" : esc(a.addedBy || "—")}</td><td>${fmtDate(a.createdAt)}</td><td>${a.lastLogin ? fmtDate(a.lastLogin) : "لم يسجل بعد"}</td>
     ${showActions ? `<td><div class="actions">
       <select style="width:auto;padding:7px" onchange="changeRole('${esc(a.id)}',this.value)">
         ${["admin","editor","viewer","investor"].map(r => `<option value="${r}" ${a.role===r?"selected":""}>${ROLE_AR[r]}</option>`).join("")}
-      </select><button class="danger xs" onclick="removeRole('${esc(a.id)}')">حذف</button></div></td>` : ""}</tr>`;
+      </select><button class="danger xs" onclick="removeRole('${esc(a.id)}')">إلغاء الوصول</button></div></td>` : ""}</tr>`;
   });
   $("rolesWrap").innerHTML = html + "</table></div>" + (roleRows.filter(a => a.id !== OWNER).length === 0 ? `<p class="desc" style="margin:14px 0 0">لم تُضف صلاحيات أخرى بعد. يمكنك إضافة بريد مدير أو محرر أو مستثمر من النموذج أدناه.</p>` : "");
 }
+
+$("copyInvite").onclick = async () => {
+  const email = $("roleEmail").value.trim().toLowerCase(), role = $("roleSelect").value;
+  const link = location.origin + location.pathname;
+  const msg = "مرحبًا، تم منحك صلاحية «" + ROLE_AR[role] + "» في لوحة تحكم تطبيق جيب الطالب.\n" +
+    "سجّل الدخول بحساب Google " + (email ? "(" + email + ") " : "") + "من هذا الرابط:\n" + link;
+  try { await navigator.clipboard.writeText(msg); $("inviteMsg").textContent = "نُسخت رسالة الدعوة، الصقها وأرسلها."; toast("نُسخت رسالة الدعوة","success"); }
+  catch(e){ prompt("انسخ رسالة الدعوة:", msg); }
+};
 $("addRole").onclick = async () => {
   const email = $("roleEmail").value.trim().toLowerCase(), role = $("roleSelect").value;
   if (!email.includes("@")) { toast("أدخل بريدًا صحيحًا", "error"); return; }
