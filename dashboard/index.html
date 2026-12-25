@@ -2076,7 +2076,7 @@ async function loadUsers(){
   try {
     const snap = await getDocs(query(collection(db,"users"), limit(500)));
     users = snap.docs.map(d => ({ id:d.id, ...d.data() }));
-  } catch(e){ users = []; }
+  } catch(e){ users = []; window._usersErr = e.code || e.message; toast("تعذر تحميل المستخدمين: " + (e.code||e.message), "error"); }
   renderUsers();
   userStats();
   renderDetailedStats();
@@ -2089,7 +2089,7 @@ function renderUsers(){
     (f==="all" || (f==="guest" && u.isGuest) || (f==="registered" && !u.isGuest) || (f==="suspended" && u.suspended)) &&
     (!q || [userName(u), u.email, u.id, u.country].join(" ").toLowerCase().includes(q)));
   if (!users.length) {
-    $("usersWrap").innerHTML = `<div class="empty"><strong>لا مستخدمين بعد</strong>عند ربط التطبيق بـ Firestore سيظهر هنا كل مستخدم تلقائيًا — المسجل والضيف — مع نقاطه وحده اليومي واستهلاكه لآشي.</div>`;
+    $("usersWrap").innerHTML = window._usersErr ? `<div class="empty"><strong>تعذر قراءة المستخدمين</strong>الخطأ: ${esc(window._usersErr)} — تحقق من قواعد Firestore وصلاحية الحساب، ثم اضغط تحديث.</div>` : `<div class="empty"><strong>لا مستخدمين بعد</strong>عند ربط التطبيق بـ Firestore سيظهر هنا كل مستخدم تلقائيًا — المسجل والضيف — مع نقاطه وحده اليومي واستهلاكه لآشي.</div>`;
     return;
   }
   if (!list.length) {
@@ -2369,7 +2369,7 @@ function renderDetailedStats(){
   // tools most/least
   const tools={};
   days.forEach(d=>{ const t=d.topTools||d.toolUsage||{}; Object.entries(t).forEach(([k,n])=>tools[k]=(tools[k]||0)+Number(n||0)); });
-  users.forEach(u=>{ const t=u.toolUsage||{}; Object.entries(t).forEach(([k,n])=>tools[k]=(tools[k]||0)+Number(n||0)); });
+  if(!Object.keys(tools).length) users.forEach(u=>{ const t=u.toolUsage||{}; Object.entries(t).forEach(([k,n])=>tools[k]=(tools[k]||0)+Number(n||0)); });
   const te=Object.entries(tools).sort((a,b)=>b[1]-a[1]);
   $("toolsRankAll").innerHTML=te.length?te.map(([k,n],i)=>`<div class="rank-row"><span class="rank-n num">${i+1}</span><span class="rank-main"><b>${esc(k)}</b><span class="rank-sub">${i===0?"الأكثر استخدامًا":(i===te.length-1&&te.length>1?"الأقل استخدامًا":"")}</span></span><span class="rank-val num">${n.toLocaleString("ar")}<small>استخدام</small></span></div>`).join(""):'<div class="empty">بانتظار بيانات استخدام الأدوات من التطبيق.</div>';
   // country / platform
